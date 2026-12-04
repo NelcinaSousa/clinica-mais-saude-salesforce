@@ -1,0 +1,95 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Seguimento__c",
+        "referenceId": "S1"
+      },
+      "Utente_Clinica__c": "@U1",
+      "Consulta__c": "@C1",
+      "Tipo__c": "Contacto_48h",
+      "Data_Prevista__c": "2026-11-19",
+      "Data_Realizada__c": "2026-11-19",
+      "Estado__c": "Realizado",
+      "Canal__c": "Telefone",
+      "Evolucao__c": "Igual",
+      "Adesao_Terapeutica__c": "Parcial",
+      "Satisfacao__c": 5,
+      "Notas__c": "Esquece a toma da noite: combinado alarme no telemóvel.",
+      "Requer_Nova_Marcacao__c": false
+    },
+    {
+      "attributes": {
+        "type": "Seguimento__c",
+        "referenceId": "S2"
+      },
+      "Utente_Clinica__c": "@U1",
+      "Consulta__c": "@C1",
+      "Tipo__c": "Reavaliacao_Diabetes",
+      "Data_Prevista__c": "2027-02-15",
+      "Estado__c": "Pendente",
+      "Canal__c": "Presencial",
+      "Notas__c": "HbA1c, pé diabético, TA e peso.",
+      "Requer_Nova_Marcacao__c": false
+    },
+    {
+      "attributes": {
+        "type": "Seguimento__c",
+        "referenceId": "S3"
+      },
+      "Utente_Clinica__c": "@U2",
+      "Consulta__c": "@C2",
+      "Tipo__c": "Contacto_48h",
+      "Data_Prevista__c": "2026-11-22",
+      "Data_Realizada__c": "2026-11-22",
+      "Estado__c": "Realizado",
+      "Canal__c": "Telefone",
+      "Evolucao__c": "Melhorou",
+      "Adesao_Terapeutica__c": "Boa",
+      "Satisfacao__c": 4,
+      "Notas__c": "Palpitações menos frequentes.",
+      "Requer_Nova_Marcacao__c": false
+    },
+    {
+      "attributes": {
+        "type": "Seguimento__c",
+        "referenceId": "S4"
+      },
+      "Utente_Clinica__c": "@U3",
+      "Consulta__c": "@C3",
+      "Tipo__c": "Contacto_48h",
+      "Data_Prevista__c": "2026-11-26",
+      "Estado__c": "Sem_Resposta",
+      "Canal__c": "Telefone",
+      "Notas__c": "Não atendeu.",
+      "Requer_Nova_Marcacao__c": false
+    },
+    {
+      "attributes": {
+        "type": "Seguimento__c",
+        "referenceId": "S5"
+      },
+      "Utente_Clinica__c": "@U6",
+      "Consulta__c": "@C4",
+      "Tipo__c": "Contacto_48h",
+      "Data_Prevista__c": "2026-11-29",
+      "Estado__c": "Pendente",
+      "Canal__c": "Telefone",
+      "Requer_Nova_Marcacao__c": false
+    },
+    {
+      "attributes": {
+        "type": "Seguimento__c",
+        "referenceId": "S6"
+      },
+      "Utente_Clinica__c": "@U6",
+      "Consulta__c": "@C4",
+      "Tipo__c": "Resultados",
+      "Data_Prevista__c": "2026-12-04",
+      "Estado__c": "Pendente",
+      "Canal__c": "Presencial",
+      "Notas__c": "Rever HbA1c.",
+      "Requer_Nova_Marcacao__c": false
+    }
+  ]
+}

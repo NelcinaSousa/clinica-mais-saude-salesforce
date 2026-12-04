@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Consulta__c</entityName>
+    <fieldName>Estado__c</fieldName>
+    <masterLabel>Estado da Consulta</masterLabel>
+    <pathAssistantSteps><fieldNames>Queixa_Principal__c</fieldNames><fieldNames>Diagnostico__c</fieldNames>
+        <info>&lt;p&gt;Leia os alertas e os valores da triagem no topo antes de começar.&lt;/p&gt;</info>
+        <picklistValueName>Em_Curso</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Diagnostico__c</fieldNames><fieldNames>Plano_Terapeutico__c</fieldNames><fieldNames>Reavaliar_Em_Dias__c</fieldNames>
+        <info>&lt;p&gt;Para concluir é preciso Diagnóstico e Plano. Ao concluir, o CMS 05 cria o pós-atendimento.&lt;/p&gt;</info>
+        <picklistValueName>Concluida</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

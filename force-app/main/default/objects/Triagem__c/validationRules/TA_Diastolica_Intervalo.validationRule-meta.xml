@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TA_Diastolica_Intervalo</fullName>
+    <active>true</active>
+    <description>A TA diastólica (mmHg) entre 30 e 160.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(TA_Diastolica__c)), OR(TA_Diastolica__c &lt; 30, TA_Diastolica__c &gt; 160))</errorConditionFormula>
+    <errorDisplayField>TA_Diastolica__c</errorDisplayField>
+    <errorMessage>A TA diastólica (mmHg) deve estar entre 30 e 160. Confirme o valor medido.</errorMessage>
+</ValidationRule>

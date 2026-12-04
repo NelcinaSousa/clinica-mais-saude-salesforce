@@ -1,0 +1,11 @@
+ReferenceId,Alergias_Descricao__c,Alergias__c,Anticoagulado__c,Consentimento_RGPD__c,Consentimento_WhatsApp__c,Data_Nascimento__c,Diabetes__c,Hipertensao__c,Name,Numero_Processo__c,Numero_SNS__c,Outras_Condicoes__c,Sexo__c,Telemovel__c,Tipo_Diabetes__c
+U1,,False,False,True,True,1959-03-14,True,True,Maria do Carmo Ferreira,CMS-2026-001,900000101,Metformina 1000 mg 2x/dia; Lisinopril 10 mg,Feminino,+351 910 100 001,Tipo_2
+U2,,False,True,True,True,1954-07-02,False,True,Joaquim Alves Rodrigues,CMS-2026-002,900000102,Fibrilhação auricular; Apixabano 5 mg,Masculino,+351 910 100 002,
+U3,Penicilina,True,False,True,True,1992-10-21,False,False,Ana Sofia Martins,CMS-2026-003,900000103,,Feminino,+351 910 100 003,
+U4,,False,False,True,False,1971-01-30,False,False,Rui Manuel Costa,CMS-2026-004,900000104,,Masculino,+351 910 100 004,
+U5,,False,False,True,True,2018-05-09,False,False,Beatriz Lopes Santos,CMS-2026-005,900000105,Contacto: mãe (Joana Santos),Feminino,+351 910 100 005,
+U6,,False,False,True,True,1965-12-11,False,False,Fernando José Pereira,CMS-2026-006,900000106,Excesso de peso,Masculino,+351 910 100 006,
+U7,,False,False,True,True,1981-08-25,False,False,Luísa Helena Sousa,CMS-2026-007,900000107,Asma ligeira,Feminino,+351 910 100 007,
+U8,,False,True,True,False,1946-04-17,True,True,Manuel Teixeira Gomes,CMS-2026-008,900000108,Insulina glargina; Varfarina,Masculino,+351 910 100 008,Tipo_2
+U9,,False,False,True,False,1997-02-03,False,False,Carla Cristina Neves,CMS-2026-009,900000109,,Feminino,+351 910 100 009,
+U10,AINE (ibuprofeno),True,False,True,True,1976-06-28,False,True,António Pires Moura,CMS-2026-010,900000110,Amlodipina 5 mg,Masculino,+351 910 100 010,

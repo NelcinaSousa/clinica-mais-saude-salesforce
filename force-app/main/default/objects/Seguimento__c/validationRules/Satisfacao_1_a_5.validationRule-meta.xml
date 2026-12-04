@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Satisfacao_1_a_5</fullName>
+    <active>true</active>
+    <description>Satisfação entre 1 e 5.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Satisfacao__c)), OR(Satisfacao__c &lt; 1, Satisfacao__c &gt; 5))</errorConditionFormula>
+    <errorDisplayField>Satisfacao__c</errorDisplayField>
+    <errorMessage>A satisfação deve ser um número de 1 a 5.</errorMessage>
+</ValidationRule>

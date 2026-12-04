@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nova_Marcacao_Nao_No_Passado</fullName>
+    <active>true</active>
+    <description>Uma nova marcação agendada não pode ficar no passado.</description>
+    <errorConditionFormula>AND(ISNEW(), ISPICKVAL(Estado__c, "Agendada"), Data_Hora__c &lt; NOW() - (1/24))</errorConditionFormula>
+    <errorDisplayField>Data_Hora__c</errorDisplayField>
+    <errorMessage>A data e hora de uma nova marcação não podem estar no passado.</errorMessage>
+</ValidationRule>

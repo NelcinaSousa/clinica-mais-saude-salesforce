@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo__c</fullName>
+    <label>Tipo de Mensagem</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Confirmacao</fullName>
+                <default>false</default>
+                <label>Confirmação de marcação</label>
+            </value>
+            <value>
+                <fullName>Lembrete</fullName>
+                <default>false</default>
+                <label>Lembrete (véspera)</label>
+            </value>
+            <value>
+                <fullName>Pos_Atendimento</fullName>
+                <default>false</default>
+                <label>Pós-atendimento</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>true</default>
+                <label>Outro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

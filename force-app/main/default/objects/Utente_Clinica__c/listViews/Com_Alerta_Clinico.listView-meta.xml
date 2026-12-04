@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Com_Alerta_Clinico</fullName>
+    <columns>NAME</columns>
+    <columns>Numero_Processo__c</columns>
+    <columns>Motivo_Alerta__c</columns>
+    <columns>Ultima_TA__c</columns>
+    <columns>Ultima_Glicemia__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Alerta_Clinico__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Com alerta clínico</label>
+</ListView>

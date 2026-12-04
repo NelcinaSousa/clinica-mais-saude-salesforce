@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Acao_Automatica__c</fullName>
+    <inlineHelpText>O que o Salesforce fez com a resposta (preenchido pelo fluxo).</inlineHelpText>
+    <label>Ação Automática</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

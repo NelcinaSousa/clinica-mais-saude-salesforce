@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Numero_SNS_Formato</fullName>
+    <active>true</active>
+    <description>O n.º de utente SNS deve ter exatamente 9 dígitos.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Numero_SNS__c)), NOT(REGEX(Numero_SNS__c, "[0-9]{9}")))</errorConditionFormula>
+    <errorDisplayField>Numero_SNS__c</errorDisplayField>
+    <errorMessage>O N.º de Utente SNS deve ter exatamente 9 dígitos (sem espaços).</errorMessage>
+</ValidationRule>

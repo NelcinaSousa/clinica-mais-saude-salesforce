@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Nao_Reabrir_Concluida</fullName>
+    <active>true</active>
+    <description>Uma marcação concluída não volta a estados anteriores do circuito.</description>
+    <errorConditionFormula>AND(ISCHANGED(Estado__c), ISPICKVAL(PRIORVALUE(Estado__c), "Concluida"))</errorConditionFormula>
+    <errorDisplayField>Estado__c</errorDisplayField>
+    <errorMessage>Esta marcação já está concluída e não pode mudar de estado. Crie uma nova marcação.</errorMessage>
+</ValidationRule>

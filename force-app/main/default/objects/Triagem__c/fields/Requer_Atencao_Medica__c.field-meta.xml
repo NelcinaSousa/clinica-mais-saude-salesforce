@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Requer_Atencao_Medica__c</fullName>
+    <formula>OR(Valores_Alterados__c, Refere_Diabetes__c, Refere_Alergias__c, Refere_Anticoagulante__c, Utente_Clinica__r.Diabetes__c, Utente_Clinica__r.Alergias__c, Utente_Clinica__r.Anticoagulado__c)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Verdadeiro se a triagem tem valores alterados ou o utente tem diabetes, alergias ou anticoagulantes.</inlineHelpText>
+    <label>Requer Atenção do Médico</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

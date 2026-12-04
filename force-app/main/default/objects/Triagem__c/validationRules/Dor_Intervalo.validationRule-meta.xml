@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dor_Intervalo</fullName>
+    <active>true</active>
+    <description>A dor entre 0 e 10.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Dor__c)), OR(Dor__c &lt; 0, Dor__c &gt; 10))</errorConditionFormula>
+    <errorDisplayField>Dor__c</errorDisplayField>
+    <errorMessage>A dor deve estar entre 0 e 10. Confirme o valor medido.</errorMessage>
+</ValidationRule>

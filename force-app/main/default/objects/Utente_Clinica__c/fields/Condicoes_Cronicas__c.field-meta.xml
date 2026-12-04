@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Condicoes_Cronicas__c</fullName>
+    <formula>IF(Diabetes__c, "Diabetes" &amp; IF(ISPICKVAL(Tipo_Diabetes__c, ""), "", " (" &amp; TEXT(Tipo_Diabetes__c) &amp; ")") &amp; "; ", "") &amp; IF(Hipertensao__c, "Hipertensão; ", "") &amp; IF(Alergias__c, "ALERGIA: " &amp; Alergias_Descricao__c &amp; "; ", "") &amp; IF(Anticoagulado__c, "Anticoagulado; ", "")</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText>Resumo automático das condições assinaladas no processo.</inlineHelpText>
+    <label>Condições Crónicas e Alergias</label>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

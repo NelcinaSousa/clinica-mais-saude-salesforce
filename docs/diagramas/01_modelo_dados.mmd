@@ -1,0 +1,44 @@
+erDiagram
+    UTENTE_CLINICA ||--o{ MARCACAO : "master-detail"
+    MARCACAO ||--o{ TRIAGEM : "master-detail"
+    MARCACAO ||--o{ CONSULTA : "master-detail"
+    UTENTE_CLINICA ||--o{ SEGUIMENTO : "master-detail"
+    UTENTE_CLINICA ||--o{ MENSAGEM_WHATSAPP : "master-detail"
+    CONSULTA ||--o{ SEGUIMENTO : "lookup"
+    TRIAGEM ||--o{ CONSULTA : "lookup (triagem usada)"
+    MARCACAO ||--o{ MENSAGEM_WHATSAPP : "lookup"
+    UTENTE_CLINICA {
+        text Numero_Processo
+        checkbox Diabetes_HTA_Alergias_Anticoag
+        checkbox Alerta_Clinico
+        text Motivo_Alerta
+        text Ultima_TA
+        number Ultima_Glicemia
+    }
+    MARCACAO {
+        datetime Data_Hora
+        picklist Especialidade
+        picklist Estado
+        picklist Prioridade
+    }
+    TRIAGEM {
+        number TA_Glicemia_Peso_Altura
+        formula IMC
+        formula Valores_Alterados
+        formula Alertas_Triagem
+    }
+    CONSULTA {
+        text Diagnostico
+        longtext Plano_Prescricao_Notas
+        formula Valores_da_Triagem
+    }
+    SEGUIMENTO {
+        picklist Tipo_Estado
+        number Satisfacao
+        picklist Adesao
+    }
+    MENSAGEM_WHATSAPP {
+        picklist Tipo_Estado
+        longtext Texto
+        text Resposta
+    }

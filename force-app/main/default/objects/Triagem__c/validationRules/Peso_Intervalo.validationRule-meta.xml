@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Peso_Intervalo</fullName>
+    <active>true</active>
+    <description>O peso (kg) entre 0.5 e 300.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Peso__c)), OR(Peso__c &lt; 0.5, Peso__c &gt; 300))</errorConditionFormula>
+    <errorDisplayField>Peso__c</errorDisplayField>
+    <errorMessage>O peso (kg) deve estar entre 0.5 e 300. Confirme o valor medido.</errorMessage>
+</ValidationRule>

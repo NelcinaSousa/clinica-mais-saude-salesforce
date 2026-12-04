@@ -1,0 +1,195 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U1"
+      },
+      "Name": "Maria do Carmo Ferreira",
+      "Numero_Processo__c": "CMS-2026-001",
+      "Numero_SNS__c": "900000101",
+      "Data_Nascimento__c": "1959-03-14",
+      "Sexo__c": "Feminino",
+      "Telemovel__c": "+351 910 100 001",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": true,
+      "Tipo_Diabetes__c": "Tipo_2",
+      "Hipertensao__c": true,
+      "Alergias__c": false,
+      "Anticoagulado__c": false,
+      "Outras_Condicoes__c": "Metformina 1000 mg 2x/dia; Lisinopril 10 mg"
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U2"
+      },
+      "Name": "Joaquim Alves Rodrigues",
+      "Numero_Processo__c": "CMS-2026-002",
+      "Numero_SNS__c": "900000102",
+      "Data_Nascimento__c": "1954-07-02",
+      "Sexo__c": "Masculino",
+      "Telemovel__c": "+351 910 100 002",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": false,
+      "Hipertensao__c": true,
+      "Alergias__c": false,
+      "Anticoagulado__c": true,
+      "Outras_Condicoes__c": "Fibrilhação auricular; Apixabano 5 mg"
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U3"
+      },
+      "Name": "Ana Sofia Martins",
+      "Numero_Processo__c": "CMS-2026-003",
+      "Numero_SNS__c": "900000103",
+      "Data_Nascimento__c": "1992-10-21",
+      "Sexo__c": "Feminino",
+      "Telemovel__c": "+351 910 100 003",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": false,
+      "Hipertensao__c": false,
+      "Alergias__c": true,
+      "Alergias_Descricao__c": "Penicilina",
+      "Anticoagulado__c": false
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U4"
+      },
+      "Name": "Rui Manuel Costa",
+      "Numero_Processo__c": "CMS-2026-004",
+      "Numero_SNS__c": "900000104",
+      "Data_Nascimento__c": "1971-01-30",
+      "Sexo__c": "Masculino",
+      "Telemovel__c": "+351 910 100 004",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": false,
+      "Diabetes__c": false,
+      "Hipertensao__c": false,
+      "Alergias__c": false,
+      "Anticoagulado__c": false
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U5"
+      },
+      "Name": "Beatriz Lopes Santos",
+      "Numero_Processo__c": "CMS-2026-005",
+      "Numero_SNS__c": "900000105",
+      "Data_Nascimento__c": "2018-05-09",
+      "Sexo__c": "Feminino",
+      "Telemovel__c": "+351 910 100 005",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": false,
+      "Hipertensao__c": false,
+      "Alergias__c": false,
+      "Anticoagulado__c": false,
+      "Outras_Condicoes__c": "Contacto: mãe (Joana Santos)"
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U6"
+      },
+      "Name": "Fernando José Pereira",
+      "Numero_Processo__c": "CMS-2026-006",
+      "Numero_SNS__c": "900000106",
+      "Data_Nascimento__c": "1965-12-11",
+      "Sexo__c": "Masculino",
+      "Telemovel__c": "+351 910 100 006",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": false,
+      "Hipertensao__c": false,
+      "Alergias__c": false,
+      "Anticoagulado__c": false,
+      "Outras_Condicoes__c": "Excesso de peso"
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U7"
+      },
+      "Name": "Luísa Helena Sousa",
+      "Numero_Processo__c": "CMS-2026-007",
+      "Numero_SNS__c": "900000107",
+      "Data_Nascimento__c": "1981-08-25",
+      "Sexo__c": "Feminino",
+      "Telemovel__c": "+351 910 100 007",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": false,
+      "Hipertensao__c": false,
+      "Alergias__c": false,
+      "Anticoagulado__c": false,
+      "Outras_Condicoes__c": "Asma ligeira"
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U8"
+      },
+      "Name": "Manuel Teixeira Gomes",
+      "Numero_Processo__c": "CMS-2026-008",
+      "Numero_SNS__c": "900000108",
+      "Data_Nascimento__c": "1946-04-17",
+      "Sexo__c": "Masculino",
+      "Telemovel__c": "+351 910 100 008",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": false,
+      "Diabetes__c": true,
+      "Tipo_Diabetes__c": "Tipo_2",
+      "Hipertensao__c": true,
+      "Alergias__c": false,
+      "Anticoagulado__c": true,
+      "Outras_Condicoes__c": "Insulina glargina; Varfarina"
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U9"
+      },
+      "Name": "Carla Cristina Neves",
+      "Numero_Processo__c": "CMS-2026-009",
+      "Numero_SNS__c": "900000109",
+      "Data_Nascimento__c": "1997-02-03",
+      "Sexo__c": "Feminino",
+      "Telemovel__c": "+351 910 100 009",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": false,
+      "Diabetes__c": false,
+      "Hipertensao__c": false,
+      "Alergias__c": false,
+      "Anticoagulado__c": false
+    },
+    {
+      "attributes": {
+        "type": "Utente_Clinica__c",
+        "referenceId": "U10"
+      },
+      "Name": "António Pires Moura",
+      "Numero_Processo__c": "CMS-2026-010",
+      "Numero_SNS__c": "900000110",
+      "Data_Nascimento__c": "1976-06-28",
+      "Sexo__c": "Masculino",
+      "Telemovel__c": "+351 910 100 010",
+      "Consentimento_RGPD__c": true,
+      "Consentimento_WhatsApp__c": true,
+      "Diabetes__c": false,
+      "Hipertensao__c": true,
+      "Alergias__c": true,
+      "Alergias_Descricao__c": "AINE (ibuprofeno)",
+      "Anticoagulado__c": false,
+      "Outras_Condicoes__c": "Amlodipina 5 mg"
+    }
+  ]
+}

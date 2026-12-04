@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Temperatura_Intervalo</fullName>
+    <active>true</active>
+    <description>A temperatura (ºC) entre 34 e 43.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Temperatura__c)), OR(Temperatura__c &lt; 34, Temperatura__c &gt; 43))</errorConditionFormula>
+    <errorDisplayField>Temperatura__c</errorDisplayField>
+    <errorMessage>A temperatura (ºC) deve estar entre 34 e 43. Confirme o valor medido.</errorMessage>
+</ValidationRule>

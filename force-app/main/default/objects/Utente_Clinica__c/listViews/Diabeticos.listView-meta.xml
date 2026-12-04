@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Diabeticos</fullName>
+    <columns>NAME</columns>
+    <columns>Numero_Processo__c</columns>
+    <columns>Tipo_Diabetes__c</columns>
+    <columns>Ultima_Glicemia__c</columns>
+    <columns>Data_Ultima_Triagem__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Diabetes__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Utentes diabéticos</label>
+</ListView>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alerta_Clinico__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Assinalado automaticamente pela última triagem (valores alterados ou condição de risco). Mostra o aviso vermelho nas páginas.</inlineHelpText>
+    <label>Alerta Clínico Ativo</label>
+    <trackHistory>true</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

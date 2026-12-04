@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Triagem_Destaques</fullName>
+    <fields>Name</fields>
+    <fields>Utente_Clinica__c</fields>
+    <fields>Prioridade__c</fields>
+    <fields>Alertas_Triagem__c</fields>
+    <fields>Resumo_Triagem__c</fields>
+    <fields>Data_Hora__c</fields>
+    <label>Destaques da Triagem</label>
+</CompactLayout>

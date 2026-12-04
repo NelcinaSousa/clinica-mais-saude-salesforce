@@ -1,0 +1,7 @@
+ReferenceId,Adesao_Terapeutica__c,Canal__c,Consulta__c,Data_Prevista__c,Data_Realizada__c,Estado__c,Evolucao__c,Notas__c,Requer_Nova_Marcacao__c,Satisfacao__c,Tipo__c,Utente_Clinica__c
+S1,Parcial,Telefone,@C1,2026-11-19,2026-11-19,Realizado,Igual,Esquece a toma da noite: combinado alarme no telemóvel.,False,5,Contacto_48h,@U1
+S2,,Presencial,@C1,2027-02-15,,Pendente,,"HbA1c, pé diabético, TA e peso.",False,,Reavaliacao_Diabetes,@U1
+S3,Boa,Telefone,@C2,2026-11-22,2026-11-22,Realizado,Melhorou,Palpitações menos frequentes.,False,4,Contacto_48h,@U2
+S4,,Telefone,@C3,2026-11-26,,Sem_Resposta,,Não atendeu.,False,,Contacto_48h,@U3
+S5,,Telefone,@C4,2026-11-29,,Pendente,,,False,,Contacto_48h,@U6
+S6,,Presencial,@C4,2026-12-04,,Pendente,,Rever HbA1c.,False,,Resultados,@U6

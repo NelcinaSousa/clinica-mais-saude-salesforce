@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TA_Elevada__c</fullName>
+    <formula>OR(TA_Sistolica__c &gt;= 140, TA_Diastolica__c &gt;= 90)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>TA ≥ 140/90 mmHg.</inlineHelpText>
+    <label>TA Elevada</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

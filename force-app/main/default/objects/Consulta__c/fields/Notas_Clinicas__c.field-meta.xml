@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notas_Clinicas__c</fullName>
+    <inlineHelpText>Só o médico pode editar. Enfermeiros podem ler; auxiliares não têm acesso às consultas.</inlineHelpText>
+    <label>Notas Clínicas Confidenciais</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

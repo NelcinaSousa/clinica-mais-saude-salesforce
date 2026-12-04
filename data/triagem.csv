@@ -1,0 +1,6 @@
+ReferenceId,Alergias_Descricao__c,Altura__c,Data_Hora__c,Dor__c,Em_Jejum__c,Frequencia_Cardiaca__c,Funcao__c,Glicemia_Capilar__c,Marcacao__c,Observacoes__c,Peso__c,Prioridade__c,Queixa__c,Refere_Alergias__c,Refere_Anticoagulante__c,Refere_Diabetes__c,Refere_Hipertensao__c,Saturacao_O2__c,TA_Diastolica__c,TA_Sistolica__c,Temperatura__c
+T1,,160,2026-11-17T08:45:00.000Z,0,False,78,Enfermeiro,182,@M1,,78.0,Normal,Controlo,False,False,True,True,97,88,146,36.6
+T2,,172,2026-11-20T10:15:00.000Z,2,False,104,Enfermeiro,,@M2,Pulso irregular.,84.5,Prioritaria,Palpitações,False,True,False,True,96,92,152,36.4
+T3,Penicilina,165,2026-11-24T14:50:00.000Z,5,False,92,Auxiliar,,@M3,,61.0,Normal,Dor de garganta,True,False,False,False,98,74,118,38.2
+T4,,175,2026-11-27T09:10:00.000Z,0,True,80,Enfermeiro,138,@M5,Refere muita sede e urinar com frequência.,96.0,Normal,"Cansaço, polidipsia",False,False,False,False,98,84,134,36.7
+T5,,124,2026-12-01T16:25:00.000Z,3,False,118,Enfermeiro,,@M7,Mãe refere febre há 24h.,24.0,Prioritaria,Febre,False,False,False,False,97,,,38.6

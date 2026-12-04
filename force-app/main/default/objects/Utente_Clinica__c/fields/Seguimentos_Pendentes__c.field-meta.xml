@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seguimentos_Pendentes__c</fullName>
+    <label>Seguimentos Pendentes</label>
+    <summaryFilterItems>
+        <field>Seguimento__c.Estado__c</field>
+        <operation>equals</operation>
+        <value>Pendente</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Seguimento__c.Utente_Clinica__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

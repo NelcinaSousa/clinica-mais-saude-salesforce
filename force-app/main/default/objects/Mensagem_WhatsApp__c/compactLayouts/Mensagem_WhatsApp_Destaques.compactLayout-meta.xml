@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mensagem_WhatsApp_Destaques</fullName>
+    <fields>Name</fields>
+    <fields>Utente_Clinica__c</fields>
+    <fields>Tipo__c</fields>
+    <fields>Estado__c</fields>
+    <fields>Resposta__c</fields>
+    <fields>Acao_Automatica__c</fields>
+    <label>Destaques da Mensagem</label>
+</CompactLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Utente_Clinica_Destaques</fullName>
+    <fields>Name</fields>
+    <fields>Numero_Processo__c</fields>
+    <fields>Idade__c</fields>
+    <fields>Condicoes_Cronicas__c</fields>
+    <fields>Motivo_Alerta__c</fields>
+    <fields>Ultima_TA__c</fields>
+    <fields>Ultima_Glicemia__c</fields>
+    <label>Destaques do Utente</label>
+</CompactLayout>

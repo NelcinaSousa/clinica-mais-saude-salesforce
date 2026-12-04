@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Utente_Clinica_Pagina</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <compactLayoutAssignment>Utente_Clinica_Destaques</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Processo clínico (prontuário) do utente da Clínica Mais Saúde: identificação, condições crónicas e alertas. Dados fictícios.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>Utente</label>
+    <nameField>
+        <label>Nome do Utente</label><trackHistory>false</trackHistory><type>Text</type>
+    </nameField>
+    <pluralLabel>Utentes</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

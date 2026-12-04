@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Altura_Intervalo</fullName>
+    <active>true</active>
+    <description>A altura (cm) entre 40 e 230.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Altura__c)), OR(Altura__c &lt; 40, Altura__c &gt; 230))</errorConditionFormula>
+    <errorDisplayField>Altura__c</errorDisplayField>
+    <errorMessage>A altura (cm) deve estar entre 40 e 230. Confirme o valor medido.</errorMessage>
+</ValidationRule>

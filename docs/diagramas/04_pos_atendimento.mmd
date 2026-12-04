@@ -1,0 +1,15 @@
+flowchart TD
+    C[Consulta passa a Concluída] --> V{Diagnóstico e plano preenchidos?}
+    V -- Não --> E[Bloqueado pela regra de validação]
+    V -- Sim --> M[Marcação Concluída]
+    M --> S48[Seguimento: contacto 48h + tarefa Enfermagem]
+    S48 --> D{Diabético?}
+    D -- Sim --> RD[Seguimento: reavaliação da diabetes 90 dias]
+    D -- Não, mas médico pediu --> RC[Seguimento: reavaliação clínica]
+    RD & RC & D --> W{Aceita WhatsApp?}
+    W -- Sim --> WP[Mensagem pós-atendimento simulada]
+    S48 -.-> R[Enfermeiro regista o contacto · CMS 06]
+    R --> T1[Precisa de nova marcação → Secretariado]
+    R --> T2[Satisfação 1-2 → Coordenação]
+    R --> T3[Piorou / adesão fraca → Enfermagem]
+    R --> T4[Sem resposta → novo contacto]

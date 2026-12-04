@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Seguimento__c</entityName>
+    <fieldName>Estado__c</fieldName>
+    <masterLabel>Estado do Seguimento</masterLabel>
+    <pathAssistantSteps><fieldNames>Data_Prevista__c</fieldNames><fieldNames>Canal__c</fieldNames>
+        <info>&lt;p&gt;Contactar o utente até à data prevista.&lt;/p&gt;</info>
+        <picklistValueName>Pendente</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Data_Realizada__c</fieldNames><fieldNames>Evolucao__c</fieldNames><fieldNames>Adesao_Terapeutica__c</fieldNames><fieldNames>Satisfacao__c</fieldNames><fieldNames>Requer_Nova_Marcacao__c</fieldNames>
+        <info>&lt;p&gt;Registe como o utente está. Se piorou, se está insatisfeito ou precisa de nova consulta, o CMS 06 cria a tarefa certa.&lt;/p&gt;</info>
+        <picklistValueName>Realizado</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Notas__c</fieldNames>
+        <info>&lt;p&gt;É criada uma tarefa para tentar novo contacto amanhã.&lt;/p&gt;</info>
+        <picklistValueName>Sem_Resposta</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Notas__c</fieldNames>
+        <info>&lt;p&gt;Indique nas notas o motivo.&lt;/p&gt;</info>
+        <picklistValueName>Cancelado</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

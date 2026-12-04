@@ -1,0 +1,175 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M1"
+      },
+      "Utente_Clinica__c": "@U1",
+      "Data_Hora__c": "2026-11-17T09:00:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Seguimento",
+      "Estado__c": "Concluida",
+      "Motivo__c": "Controlo da diabetes e TA"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M2"
+      },
+      "Utente_Clinica__c": "@U2",
+      "Data_Hora__c": "2026-11-20T10:30:00.000Z",
+      "Especialidade__c": "Cardiologia",
+      "Tipo__c": "Seguimento",
+      "Estado__c": "Concluida",
+      "Motivo__c": "Palpitações"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M3"
+      },
+      "Utente_Clinica__c": "@U3",
+      "Data_Hora__c": "2026-11-24T15:00:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Concluida",
+      "Motivo__c": "Dor de garganta e febre"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M4"
+      },
+      "Utente_Clinica__c": "@U4",
+      "Data_Hora__c": "2026-11-26T11:00:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Faltou",
+      "Motivo__c": "Check-up anual"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M5"
+      },
+      "Utente_Clinica__c": "@U6",
+      "Data_Hora__c": "2026-11-27T09:30:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Concluida",
+      "Motivo__c": "Cansaço e muita sede"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M6"
+      },
+      "Utente_Clinica__c": "@U9",
+      "Data_Hora__c": "2026-11-30T16:00:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Cancelada",
+      "Motivo__c": "Cefaleias",
+      "Motivo_Cancelamento__c": "Utente pediu para desmarcar por telefone"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M7"
+      },
+      "Utente_Clinica__c": "@U5",
+      "Data_Hora__c": "2026-12-01T16:30:00.000Z",
+      "Especialidade__c": "Pediatria",
+      "Tipo__c": "Sem_Marcacao",
+      "Estado__c": "Check_in",
+      "Motivo__c": "Febre desde ontem",
+      "Hora_Check_in__c": "2026-12-01T16:20:00.000Z"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M8"
+      },
+      "Utente_Clinica__c": "@U10",
+      "Data_Hora__c": "2026-12-01T17:00:00.000Z",
+      "Especialidade__c": "Medicina_Interna",
+      "Tipo__c": "Seguimento",
+      "Estado__c": "Check_in",
+      "Motivo__c": "Controlo da hipertensão",
+      "Hora_Check_in__c": "2026-12-01T16:50:00.000Z"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M9"
+      },
+      "Utente_Clinica__c": "@U1",
+      "Data_Hora__c": "2026-12-02T10:00:00.000Z",
+      "Especialidade__c": "Endocrinologia",
+      "Tipo__c": "Seguimento",
+      "Estado__c": "Agendada",
+      "Motivo__c": "Consulta de diabetes"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M10"
+      },
+      "Utente_Clinica__c": "@U4",
+      "Data_Hora__c": "2026-12-02T11:30:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Agendada",
+      "Motivo__c": "Check-up anual (remarcação)"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M11"
+      },
+      "Utente_Clinica__c": "@U7",
+      "Data_Hora__c": "2026-12-03T09:30:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Agendada",
+      "Motivo__c": "Renovação de receituário (asma)"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M12"
+      },
+      "Utente_Clinica__c": "@U9",
+      "Data_Hora__c": "2026-12-03T14:00:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Primeira",
+      "Estado__c": "Agendada",
+      "Motivo__c": "Cefaleias (remarcação)"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M13"
+      },
+      "Utente_Clinica__c": "@U2",
+      "Data_Hora__c": "2026-12-10T10:00:00.000Z",
+      "Especialidade__c": "Cardiologia",
+      "Tipo__c": "Seguimento",
+      "Estado__c": "Agendada",
+      "Motivo__c": "Reavaliação após ajuste terapêutico"
+    },
+    {
+      "attributes": {
+        "type": "Marcacao__c",
+        "referenceId": "M14"
+      },
+      "Utente_Clinica__c": "@U8",
+      "Data_Hora__c": "2026-12-04T09:00:00.000Z",
+      "Especialidade__c": "Medicina_Geral",
+      "Tipo__c": "Seguimento",
+      "Estado__c": "Agendada",
+      "Motivo__c": "Controlo INR e glicemia"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>62.0</apiVersion>
+    <description>Quando o médico cria a consulta (botão Iniciar Consulta), a marcação passa de Aguarda médico para Em consulta (a hora de início é registada pelo CMS 00a).</description>
+    <environments>Default</environments>
+    <interviewLabel>CMS 04 - Consulta: marcar a marcação como Em consulta {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CMS 04 - Consulta: marcar a marcação como Em consulta</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>U_Marcacao</name>
+        <label>Marcação = Em consulta</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Marcacao__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Estado__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Aguarda_Medico</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Estado__c</field>
+            <value>
+                <stringValue>Em_Consulta</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Marcacao__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>U_Marcacao</targetReference>
+        </connector>
+        <object>Consulta__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tempo_Espera_Min__c</fullName>
+    <formula>IF(OR(ISBLANK(Hora_Check_in__c), ISBLANK(Hora_Inicio_Consulta__c)), NULL, ROUND((Hora_Inicio_Consulta__c - Hora_Check_in__c) * 1440, 0))</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText>Minutos entre o check-in e o início da consulta médica.</inlineHelpText>
+    <label>Tempo de Espera (min)</label>
+    <precision>5</precision>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tipo__c</fullName>
+    <label>Tipo de Seguimento</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Contacto_48h</fullName>
+                <default>true</default>
+                <label>Contacto pós-consulta (48h)</label>
+            </value>
+            <value>
+                <fullName>Reavaliacao_Diabetes</fullName>
+                <default>false</default>
+                <label>Reavaliação da diabetes</label>
+            </value>
+            <value>
+                <fullName>Reavaliacao</fullName>
+                <default>false</default>
+                <label>Reavaliação clínica</label>
+            </value>
+            <value>
+                <fullName>Resultados</fullName>
+                <default>false</default>
+                <label>Resultados de exames</label>
+            </value>
+            <value>
+                <fullName>Outro</fullName>
+                <default>false</default>
+                <label>Outro</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

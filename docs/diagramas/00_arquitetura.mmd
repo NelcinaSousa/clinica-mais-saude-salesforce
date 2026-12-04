@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph Equipa [Equipa da Clínica]
+        SEC[Secretariado]
+        AUX[Auxiliar]
+        ENF[Enfermeiro]
+        MED[Médico]
+    end
+    subgraph SF [Salesforce · App Clínica Mais Saúde]
+        U[(Utente / Processo clínico)]
+        M[(Marcação)]
+        T[(Triagem)]
+        C[(Consulta)]
+        S[(Seguimento)]
+        W[(Mensagem WhatsApp<br/>SIMULADA)]
+        FL{{14 Flows}}
+        RD[[Relatórios e Dashboard]]
+    end
+    SEC -- marca --> M
+    AUX -- check-in --> M
+    ENF -- triagem --> T
+    MED -- consulta --> C
+    ENF -- contacto 48h --> S
+    U --- M --- T
+    M --- C
+    U --- S & W
+    FL -. tarefas, alertas, estados .-> ENF & MED & SEC
+    FL -. mensagens .-> W

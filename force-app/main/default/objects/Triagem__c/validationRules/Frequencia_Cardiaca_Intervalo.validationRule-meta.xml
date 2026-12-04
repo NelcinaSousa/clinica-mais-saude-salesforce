@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Frequencia_Cardiaca_Intervalo</fullName>
+    <active>true</active>
+    <description>A frequência cardíaca (bpm) entre 30 e 220.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Frequencia_Cardiaca__c)), OR(Frequencia_Cardiaca__c &lt; 30, Frequencia_Cardiaca__c &gt; 220))</errorConditionFormula>
+    <errorDisplayField>Frequencia_Cardiaca__c</errorDisplayField>
+    <errorMessage>A frequência cardíaca (bpm) deve estar entre 30 e 220. Confirme o valor medido.</errorMessage>
+</ValidationRule>

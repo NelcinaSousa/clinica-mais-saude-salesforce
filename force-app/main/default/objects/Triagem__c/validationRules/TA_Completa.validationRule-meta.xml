@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TA_Completa</fullName>
+    <active>true</active>
+    <description>Se registar a TA, preencher sistólica e diastólica.</description>
+    <errorConditionFormula>ISBLANK(TA_Sistolica__c) &lt;&gt; ISBLANK(TA_Diastolica__c)</errorConditionFormula>
+    <errorDisplayField>TA_Diastolica__c</errorDisplayField>
+    <errorMessage>Preencha a TA sistólica e a diastólica (as duas).</errorMessage>
+</ValidationRule>

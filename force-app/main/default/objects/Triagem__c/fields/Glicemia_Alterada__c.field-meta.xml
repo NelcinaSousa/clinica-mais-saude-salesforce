@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Glicemia_Alterada__c</fullName>
+    <formula>AND(Glicemia_Capilar__c &gt; 0, OR(Glicemia_Capilar__c &lt; 70, IF(Em_Jejum__c, Glicemia_Capilar__c &gt;= 126, Glicemia_Capilar__c &gt;= 200)))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>&lt; 70 mg/dL (hipoglicemia) ou ≥ 126 em jejum / ≥ 200 sem jejum.</inlineHelpText>
+    <label>Glicemia Fora do Intervalo</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

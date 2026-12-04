@@ -1,0 +1,5 @@
+ReferenceId,Anamnese__c,Diagnostico__c,Estado__c,Exame_Objetivo__c,Marcacao__c,Plano_Terapeutico__c,Prescricao__c,Queixa_Principal__c,Reavaliar_Em_Dias__c,Triagem__c
+C1,Diabetes tipo 2 há 8 anos. Refere esquecer a toma da noite.,Diabetes tipo 2 com controlo insuficiente,Concluida,Pés sem lesões.,@M1,Reforço da adesão; pedir HbA1c; consulta de enfermagem de diabetes.,Metformina 1000 mg 2x/dia (manter).,Controlo,90,@T1
+C2,"FA conhecida, anticoagulada.",Fibrilhação auricular com resposta ventricular rápida,Concluida,"Ritmo irregular, FC 104.",@M2,Ajuste do controlo de frequência; ECG; reavaliar em 3 semanas.,"Bisoprolol 2,5 mg/dia.",Palpitações,21,@T2
+C3,Odinofagia e febre há 2 dias.,Faringite aguda viral,Concluida,"Amígdalas hiperemiadas, sem exsudado.",@M3,Sintomáticos; hidratação; voltar se piorar. ALERGIA à penicilina registada.,Paracetamol 1 g até 3x/dia.,Dor de garganta,,@T3
+C4,Polidipsia e poliúria há 1 mês.,Suspeita de diabetes mellitus (hiperglicemia em jejum),Concluida,"IMC 31,3.",@M5,Pedir HbA1c e glicemia em jejum laboratorial; ensino alimentar.,,"Cansaço, polidipsia",14,@T4

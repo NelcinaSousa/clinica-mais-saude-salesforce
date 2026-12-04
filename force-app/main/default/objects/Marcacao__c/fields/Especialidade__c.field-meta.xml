@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Especialidade__c</fullName>
+    <label>Especialidade</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Medicina_Geral</fullName>
+                <default>true</default>
+                <label>Medicina Geral e Familiar</label>
+            </value>
+            <value>
+                <fullName>Medicina_Interna</fullName>
+                <default>false</default>
+                <label>Medicina Interna</label>
+            </value>
+            <value>
+                <fullName>Cardiologia</fullName>
+                <default>false</default>
+                <label>Cardiologia</label>
+            </value>
+            <value>
+                <fullName>Endocrinologia</fullName>
+                <default>false</default>
+                <label>Endocrinologia / Diabetes</label>
+            </value>
+            <value>
+                <fullName>Pediatria</fullName>
+                <default>false</default>
+                <label>Pediatria</label>
+            </value>
+            <value>
+                <fullName>Enfermagem</fullName>
+                <default>false</default>
+                <label>Consulta de Enfermagem</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>A_Utente_Medico</name>
+        <label>Utente e médico</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Utente_Clinica__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Marcacao__r.Utente_Clinica__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Medico__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxMedico</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>D_Tem_Triagem_Ligada</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>A_Triagem</name>
+        <label>Ligar triagem e queixa</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Triagem__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Get_Triagem.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Queixa_Principal__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxQueixa</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>D_Tem_Triagem_Ligada</name>
+        <label>A triagem já vem preenchida?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Sim</defaultConnectorLabel>
+        <rules>
+            <name>Sem_Triagem</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Triagem__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Triagem</targetReference>
+            </connector>
+            <label>Não, procurar</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>D_Encontrou</name>
+        <label>Encontrou triagem?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Não (a regra de validação avisa)</defaultConnectorLabel>
+        <rules>
+            <name>Encontrou</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Triagem</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>A_Triagem</targetReference>
+            </connector>
+            <label>Sim</label>
+        </rules>
+    </decisions>
+    <description>Ao criar a consulta: liga o utente, o médico e a triagem mais recente da marcação, para o médico ver logo os valores e alertas.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxMedico</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.Medico__c})), {!$Record.Medico__c}, IF(ISBLANK({!$Record.Marcacao__r.Profissional__c}), {!$User.Id}, {!$Record.Marcacao__r.Profissional__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>fxQueixa</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Queixa_Principal__c}), {!Get_Triagem.Queixa__c}, {!$Record.Queixa_Principal__c})</expression>
+    </formulas>
+    <interviewLabel>CMS 00c - Consulta: ligar à triagem mais recente (antes de gravar) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CMS 00c - Consulta: ligar à triagem mais recente (antes de gravar)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Triagem</name>
+        <label>Triagem mais recente da marcação</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>D_Encontrou</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Marcacao__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Marcacao__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Triagem__c</object>
+        <sortField>Data_Hora__c</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>A_Utente_Medico</targetReference>
+        </connector>
+        <object>Consulta__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

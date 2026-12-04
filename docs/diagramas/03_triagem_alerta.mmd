@@ -1,0 +1,11 @@
+flowchart TD
+    T[Nova Triagem gravada] --> F1[Fórmulas: IMC, TA elevada ≥140/90,<br/>glicemia fora do intervalo, SpO2 < 92, febre, dor ≥ 7]
+    F1 --> Q{Valores alterados OU diabetes,<br/>alergias, anticoagulantes?}
+    Q -- Sim --> S1[Utente: Alerta Clínico = verdadeiro<br/>Motivo do Alerta + últimos valores]
+    Q -- Não --> S2[Utente: últimos valores<br/>alerta desligado]
+    S1 --> B[Aviso VERMELHO no Utente, na Marcação,<br/>na Triagem e na Consulta]
+    S1 & S2 --> M[Marcação: Aguarda médico + prioridade]
+    M --> TK[Tarefa para o médico]
+    Q2{Valores críticos?<br/>TA ≥180/110, glicemia <54 ou ≥300}
+    M --> Q2
+    Q2 -- Sim --> U[Prioridade Urgente + tarefa URGENTE + email]

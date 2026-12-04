@@ -1,0 +1,13 @@
+flowchart TD
+    A[Agendada] -->|CMS 02 envia WhatsApp · utente responde CONFIRMO · CMS 07| B[Confirmada]
+    A -->|utente responde CANCELAR · CMS 07| X[Cancelada]
+    B -->|CMS 08 às 18h: lembrete da véspera| B
+    B -->|AUXILIAR: botão Fazer Check-in| C[Check-in]
+    C -->|CMS 01: tarefa Enfermagem - fazer triagem| D[ENFERMEIRO: Triagem Rápida]
+    D -->|CMS 03: sinaliza utente + prioridade| E[Aguarda médico]
+    E -->|CMS 01: tarefa Médico - ALERTA se houver| F[MÉDICO: Iniciar Consulta]
+    F -->|CMS 00c liga a triagem · CMS 04| G[Em consulta]
+    G -->|Consulta Concluída · CMS 05| H[Concluída]
+    H --> I[Seguimento 48h + Reavaliação diabetes + WhatsApp pós]
+    B -->|CMS 09 às 21h: não veio| J[Faltou]
+    J -->|CMS 01: tarefa Secretariado - remarcar| A

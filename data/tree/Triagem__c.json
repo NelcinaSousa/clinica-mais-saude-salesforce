@@ -1,0 +1,128 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Triagem__c",
+        "referenceId": "T1"
+      },
+      "Marcacao__c": "@M1",
+      "Data_Hora__c": "2026-11-17T08:45:00.000Z",
+      "Funcao__c": "Enfermeiro",
+      "Queixa__c": "Controlo",
+      "TA_Sistolica__c": 146,
+      "TA_Diastolica__c": 88,
+      "Frequencia_Cardiaca__c": 78,
+      "Glicemia_Capilar__c": 182,
+      "Em_Jejum__c": false,
+      "Peso__c": 78.0,
+      "Altura__c": 160,
+      "Temperatura__c": 36.6,
+      "Saturacao_O2__c": 97,
+      "Dor__c": 0,
+      "Refere_Diabetes__c": true,
+      "Refere_Hipertensao__c": true,
+      "Refere_Alergias__c": false,
+      "Refere_Anticoagulante__c": false,
+      "Prioridade__c": "Normal"
+    },
+    {
+      "attributes": {
+        "type": "Triagem__c",
+        "referenceId": "T2"
+      },
+      "Marcacao__c": "@M2",
+      "Data_Hora__c": "2026-11-20T10:15:00.000Z",
+      "Funcao__c": "Enfermeiro",
+      "Queixa__c": "Palpitações",
+      "TA_Sistolica__c": 152,
+      "TA_Diastolica__c": 92,
+      "Frequencia_Cardiaca__c": 104,
+      "Em_Jejum__c": false,
+      "Peso__c": 84.5,
+      "Altura__c": 172,
+      "Temperatura__c": 36.4,
+      "Saturacao_O2__c": 96,
+      "Dor__c": 2,
+      "Refere_Diabetes__c": false,
+      "Refere_Hipertensao__c": true,
+      "Refere_Alergias__c": false,
+      "Refere_Anticoagulante__c": true,
+      "Prioridade__c": "Prioritaria",
+      "Observacoes__c": "Pulso irregular."
+    },
+    {
+      "attributes": {
+        "type": "Triagem__c",
+        "referenceId": "T3"
+      },
+      "Marcacao__c": "@M3",
+      "Data_Hora__c": "2026-11-24T14:50:00.000Z",
+      "Funcao__c": "Auxiliar",
+      "Queixa__c": "Dor de garganta",
+      "TA_Sistolica__c": 118,
+      "TA_Diastolica__c": 74,
+      "Frequencia_Cardiaca__c": 92,
+      "Em_Jejum__c": false,
+      "Peso__c": 61.0,
+      "Altura__c": 165,
+      "Temperatura__c": 38.2,
+      "Saturacao_O2__c": 98,
+      "Dor__c": 5,
+      "Refere_Diabetes__c": false,
+      "Refere_Hipertensao__c": false,
+      "Refere_Alergias__c": true,
+      "Alergias_Descricao__c": "Penicilina",
+      "Refere_Anticoagulante__c": false,
+      "Prioridade__c": "Normal"
+    },
+    {
+      "attributes": {
+        "type": "Triagem__c",
+        "referenceId": "T4"
+      },
+      "Marcacao__c": "@M5",
+      "Data_Hora__c": "2026-11-27T09:10:00.000Z",
+      "Funcao__c": "Enfermeiro",
+      "Queixa__c": "Cansaço, polidipsia",
+      "TA_Sistolica__c": 134,
+      "TA_Diastolica__c": 84,
+      "Frequencia_Cardiaca__c": 80,
+      "Glicemia_Capilar__c": 138,
+      "Em_Jejum__c": true,
+      "Peso__c": 96.0,
+      "Altura__c": 175,
+      "Temperatura__c": 36.7,
+      "Saturacao_O2__c": 98,
+      "Dor__c": 0,
+      "Refere_Diabetes__c": false,
+      "Refere_Hipertensao__c": false,
+      "Refere_Alergias__c": false,
+      "Refere_Anticoagulante__c": false,
+      "Prioridade__c": "Normal",
+      "Observacoes__c": "Refere muita sede e urinar com frequência."
+    },
+    {
+      "attributes": {
+        "type": "Triagem__c",
+        "referenceId": "T5"
+      },
+      "Marcacao__c": "@M7",
+      "Data_Hora__c": "2026-12-01T16:25:00.000Z",
+      "Funcao__c": "Enfermeiro",
+      "Queixa__c": "Febre",
+      "Frequencia_Cardiaca__c": 118,
+      "Em_Jejum__c": false,
+      "Peso__c": 24.0,
+      "Altura__c": 124,
+      "Temperatura__c": 38.6,
+      "Saturacao_O2__c": 97,
+      "Dor__c": 3,
+      "Refere_Diabetes__c": false,
+      "Refere_Hipertensao__c": false,
+      "Refere_Alergias__c": false,
+      "Refere_Anticoagulante__c": false,
+      "Prioridade__c": "Prioritaria",
+      "Observacoes__c": "Mãe refere febre há 24h."
+    }
+  ]
+}

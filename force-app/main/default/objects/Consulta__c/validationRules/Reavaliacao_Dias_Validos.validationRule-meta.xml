@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reavaliacao_Dias_Validos</fullName>
+    <active>true</active>
+    <description>Reavaliação entre 1 e 365 dias.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Reavaliar_Em_Dias__c)), OR(Reavaliar_Em_Dias__c &lt; 1, Reavaliar_Em_Dias__c &gt; 365))</errorConditionFormula>
+    <errorDisplayField>Reavaliar_Em_Dias__c</errorDisplayField>
+    <errorMessage>O prazo de reavaliação deve estar entre 1 e 365 dias.</errorMessage>
+</ValidationRule>

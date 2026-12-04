@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <entityName>Marcacao__c</entityName>
+    <fieldName>Estado__c</fieldName>
+    <masterLabel>Circuito da Marcação</masterLabel>
+    <pathAssistantSteps><fieldNames>Data_Hora__c</fieldNames><fieldNames>Especialidade__c</fieldNames><fieldNames>Profissional__c</fieldNames>
+        <info>&lt;p&gt;SECRETARIADO: confirmar dados. Se o utente aceita WhatsApp, a confirmação foi gerada automaticamente (separador Mensagens WhatsApp).&lt;/p&gt;</info>
+        <picklistValueName>Agendada</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Lembrete_Enviado__c</fieldNames>
+        <info>&lt;p&gt;O utente confirmou. Na véspera às 18h é gerado o lembrete automático.&lt;/p&gt;</info>
+        <picklistValueName>Confirmada</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Hora_Check_in__c</fieldNames><fieldNames>Motivo__c</fieldNames>
+        <info>&lt;p&gt;AUXILIAR: o utente chegou. Clique em 'Fazer Check-in'. A enfermagem recebe a tarefa de triagem.&lt;/p&gt;</info>
+        <picklistValueName>Check_in</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Condicoes_Utente__c</fieldNames>
+        <info>&lt;p&gt;ENFERMEIRO/AUXILIAR: clique em 'Triagem Rápida' e registe os sinais vitais e as condições (diabetes, HTA, alergias, anticoagulantes).&lt;/p&gt;</info>
+        <picklistValueName>Em_Triagem</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Prioridade__c</fieldNames><fieldNames>Ultimos_Valores__c</fieldNames><fieldNames>Motivo_Alerta_Utente__c</fieldNames>
+        <info>&lt;p&gt;MÉDICO: veja o aviso vermelho e os valores da triagem. Clique em 'Iniciar Consulta'.&lt;/p&gt;</info>
+        <picklistValueName>Aguarda_Medico</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Hora_Inicio_Consulta__c</fieldNames>
+        <info>&lt;p&gt;MÉDICO: registe a consulta e, no fim, mude a Consulta para 'Concluída'.&lt;/p&gt;</info>
+        <picklistValueName>Em_Consulta</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Hora_Fim__c</fieldNames><fieldNames>Tempo_Espera_Min__c</fieldNames>
+        <info>&lt;p&gt;PÓS-ATENDIMENTO: foram criados o contacto às 48h, a reavaliação (diabéticos) e a mensagem WhatsApp.&lt;/p&gt;</info>
+        <picklistValueName>Concluida</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Motivo__c</fieldNames>
+        <info>&lt;p&gt;O secretariado recebeu a tarefa de contactar o utente e remarcar.&lt;/p&gt;</info>
+        <picklistValueName>Faltou</picklistValueName>
+    </pathAssistantSteps>
+    <pathAssistantSteps><fieldNames>Motivo_Cancelamento__c</fieldNames>
+        <info>&lt;p&gt;Indique o motivo do cancelamento.&lt;/p&gt;</info>
+        <picklistValueName>Cancelada</picklistValueName>
+    </pathAssistantSteps>
+    <recordTypeName>__MASTER__</recordTypeName>
+</PathAssistant>

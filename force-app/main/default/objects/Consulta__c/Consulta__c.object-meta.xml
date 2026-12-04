@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Consulta_Pagina</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+    </actionOverrides>
+    <compactLayoutAssignment>Consulta_Destaques</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Atendimento médico (ou de enfermagem). Mostra no topo os alertas e os valores da triagem.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <label>Consulta</label>
+    <nameField>
+        <displayFormat>CO-{0000}</displayFormat><label>N.º da Consulta</label><startingNumber>1</startingNumber><trackHistory>false</trackHistory><type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Consultas</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

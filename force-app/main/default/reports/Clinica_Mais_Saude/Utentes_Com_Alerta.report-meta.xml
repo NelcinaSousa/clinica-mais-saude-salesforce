@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>Utente_Clinica__c.Numero_Processo__c</field>
+    </columns>
+    <columns>
+        <field>Utente_Clinica__c.Motivo_Alerta__c</field>
+    </columns>
+    <columns>
+        <field>Utente_Clinica__c.Ultima_TA__c</field>
+    </columns>
+    <columns>
+        <field>Utente_Clinica__c.Ultima_Glicemia__c</field>
+    </columns>
+    <description></description>
+    <filter>
+        <criteriaItems>
+            <column>Utente_Clinica__c.Alerta_Clinico__c</column>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>1</value>
+        </criteriaItems>
+    </filter>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Utente_Clinica__c.Diabetes__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Utentes com alerta clínico</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Utente_Clinica__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

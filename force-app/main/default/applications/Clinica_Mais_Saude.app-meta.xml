@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#1565C0</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Clínica Mais Saúde: marcações, triagem, consulta e pós-atendimento (projeto de portefólio, dados fictícios).</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <label>Clínica Mais Saúde</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>Marcacao__c</tabs>
+    <tabs>Utente_Clinica__c</tabs>
+    <tabs>Triagem__c</tabs>
+    <tabs>Consulta__c</tabs>
+    <tabs>Seguimento__c</tabs>
+    <tabs>Mensagem_WhatsApp__c</tabs>
+    <tabs>standard-Task</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

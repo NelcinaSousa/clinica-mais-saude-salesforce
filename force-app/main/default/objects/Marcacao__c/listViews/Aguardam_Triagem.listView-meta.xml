@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Aguardam_Triagem</fullName>
+    <columns>NAME</columns>
+    <columns>Utente_Clinica__c</columns>
+    <columns>Data_Hora__c</columns>
+    <columns>Especialidade__c</columns>
+    <columns>Profissional__c</columns>
+    <columns>Estado__c</columns>
+    <columns>Prioridade__c</columns>
+    <columns>Alerta_Utente__c</columns>
+    <columns>Hora_Check_in__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Estado__c</field>
+        <operation>equals</operation>
+        <value>Check_in</value>
+    </filters>
+    <label>Aguardam triagem</label>
+</ListView>

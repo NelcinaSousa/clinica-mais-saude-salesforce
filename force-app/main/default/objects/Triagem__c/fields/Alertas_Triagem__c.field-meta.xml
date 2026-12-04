@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alertas_Triagem__c</fullName>
+    <formula>IF(TA_Critica__c, "TA MUITO ELEVADA; ", IF(TA_Elevada__c, "TA elevada; ", "")) &amp; IF(Glicemia_Critica__c, "GLICEMIA CRÍTICA; ", IF(Glicemia_Alterada__c, IF(Glicemia_Capilar__c &lt; 70, "Hipoglicemia; ", "Glicemia elevada; "), "")) &amp; IF(Saturacao_Baixa__c, "SpO2 baixa; ", "") &amp; IF(Febre__c, "Febre; ", "") &amp; IF(BLANKVALUE(Dor__c, 0) &gt;= 7, "Dor intensa; ", "") &amp; IF(Refere_Diabetes__c, "Diabético; ", "") &amp; IF(Refere_Alergias__c, "ALERGIA: " &amp; Alergias_Descricao__c &amp; "; ", "") &amp; IF(Refere_Anticoagulante__c, "Anticoagulado; ", "")</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Alertas da Triagem</label>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

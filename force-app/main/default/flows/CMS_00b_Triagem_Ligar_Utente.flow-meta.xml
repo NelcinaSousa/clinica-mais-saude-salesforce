@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>62.0</apiVersion>
+    <assignments>
+        <name>A_Utente</name>
+        <label>Utente e profissional da triagem</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Utente_Clinica__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Marcacao__r.Utente_Clinica__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Realizada_Por__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>fxRealizadaPor</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Preenche automaticamente o Utente da triagem a partir da marcação e quem a realizou (utilizador atual), se vazio.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxRealizadaPor</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Realizada_Por__c}), {!$User.Id}, {!$Record.Realizada_Por__c})</expression>
+    </formulas>
+    <interviewLabel>CMS 00b - Triagem: ligar ao utente (antes de gravar) {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CMS 00b - Triagem: ligar ao utente (antes de gravar)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>A_Utente</targetReference>
+        </connector>
+        <object>Triagem__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

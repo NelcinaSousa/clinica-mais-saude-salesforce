@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alergias_Exige_Descricao</fullName>
+    <active>true</active>
+    <description>Se o utente tem alergias, indicar quais.</description>
+    <errorConditionFormula>AND(Alergias__c, ISBLANK(Alergias_Descricao__c))</errorConditionFormula>
+    <errorDisplayField>Alergias_Descricao__c</errorDisplayField>
+    <errorMessage>Indique quais são as alergias do utente.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,66 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Consulta__c",
+        "referenceId": "C1"
+      },
+      "Marcacao__c": "@M1",
+      "Triagem__c": "@T1",
+      "Queixa_Principal__c": "Controlo",
+      "Anamnese__c": "Diabetes tipo 2 há 8 anos. Refere esquecer a toma da noite.",
+      "Exame_Objetivo__c": "Pés sem lesões.",
+      "Diagnostico__c": "Diabetes tipo 2 com controlo insuficiente",
+      "Plano_Terapeutico__c": "Reforço da adesão; pedir HbA1c; consulta de enfermagem de diabetes.",
+      "Prescricao__c": "Metformina 1000 mg 2x/dia (manter).",
+      "Reavaliar_Em_Dias__c": 90,
+      "Estado__c": "Concluida"
+    },
+    {
+      "attributes": {
+        "type": "Consulta__c",
+        "referenceId": "C2"
+      },
+      "Marcacao__c": "@M2",
+      "Triagem__c": "@T2",
+      "Queixa_Principal__c": "Palpitações",
+      "Anamnese__c": "FA conhecida, anticoagulada.",
+      "Exame_Objetivo__c": "Ritmo irregular, FC 104.",
+      "Diagnostico__c": "Fibrilhação auricular com resposta ventricular rápida",
+      "Plano_Terapeutico__c": "Ajuste do controlo de frequência; ECG; reavaliar em 3 semanas.",
+      "Prescricao__c": "Bisoprolol 2,5 mg/dia.",
+      "Reavaliar_Em_Dias__c": 21,
+      "Estado__c": "Concluida"
+    },
+    {
+      "attributes": {
+        "type": "Consulta__c",
+        "referenceId": "C3"
+      },
+      "Marcacao__c": "@M3",
+      "Triagem__c": "@T3",
+      "Queixa_Principal__c": "Dor de garganta",
+      "Anamnese__c": "Odinofagia e febre há 2 dias.",
+      "Exame_Objetivo__c": "Amígdalas hiperemiadas, sem exsudado.",
+      "Diagnostico__c": "Faringite aguda viral",
+      "Plano_Terapeutico__c": "Sintomáticos; hidratação; voltar se piorar. ALERGIA à penicilina registada.",
+      "Prescricao__c": "Paracetamol 1 g até 3x/dia.",
+      "Estado__c": "Concluida"
+    },
+    {
+      "attributes": {
+        "type": "Consulta__c",
+        "referenceId": "C4"
+      },
+      "Marcacao__c": "@M5",
+      "Triagem__c": "@T4",
+      "Queixa_Principal__c": "Cansaço, polidipsia",
+      "Anamnese__c": "Polidipsia e poliúria há 1 mês.",
+      "Exame_Objetivo__c": "IMC 31,3.",
+      "Diagnostico__c": "Suspeita de diabetes mellitus (hiperglicemia em jejum)",
+      "Plano_Terapeutico__c": "Pedir HbA1c e glicemia em jejum laboratorial; ensino alimentar.",
+      "Reavaliar_Em_Dias__c": 14,
+      "Estado__c": "Concluida"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Estado__c</fullName>
+    <label>Estado</label>
+    <required>true</required>
+    <trackHistory>true</trackHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pendente</fullName>
+                <default>true</default>
+                <label>Pendente</label>
+            </value>
+            <value>
+                <fullName>Enviada</fullName>
+                <default>false</default>
+                <label>Enviada (simulado)</label>
+            </value>
+            <value>
+                <fullName>Respondida</fullName>
+                <default>false</default>
+                <label>Respondida</label>
+            </value>
+            <value>
+                <fullName>Erro</fullName>
+                <default>false</default>
+                <label>Erro - sem telemóvel</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

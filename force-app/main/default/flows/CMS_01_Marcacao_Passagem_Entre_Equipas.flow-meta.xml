@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>62.0</apiVersion>
+    <decisions>
+        <name>D_Novo_Estado</name>
+        <label>Para que estado mudou?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>Outro estado</defaultConnectorLabel>
+        <rules>
+            <name>Check_in</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Check_in</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>T_Triagem</targetReference>
+            </connector>
+            <label>Check-in feito</label>
+        </rules>
+        <rules>
+            <name>Aguarda_Medico</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Aguarda_Medico</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>T_Medico</targetReference>
+            </connector>
+            <label>Aguarda médico</label>
+        </rules>
+        <rules>
+            <name>Faltou</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Estado__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Faltou</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>T_Falta</targetReference>
+            </connector>
+            <label>Faltou</label>
+        </rules>
+    </decisions>
+    <description>Quando o estado da marcação muda: Check-in -&gt; tarefa de triagem para a enfermagem; Aguarda médico -&gt; tarefa para o médico (alta prioridade se houver alerta); Faltou -&gt; tarefa para o secretariado contactar e remarcar.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>fxResponsavel</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Profissional__c}), {!$Record.Utente_Clinica__r.OwnerId}, {!$Record.Profissional__c})</expression>
+    </formulas>
+    <formulas>
+        <name>fxPrioridadeTarefa</name>
+        <dataType>String</dataType>
+        <expression>IF(OR({!$Record.Utente_Clinica__r.Alerta_Clinico__c}, NOT(ISPICKVAL({!$Record.Prioridade__c}, "Normal"))), "High", "Normal")</expression>
+    </formulas>
+    <formulas>
+        <name>fxAssuntoMedico</name>
+        <dataType>String</dataType>
+        <expression>"[Médico] Utente pronto para consulta - " &amp; {!$Record.Utente_Clinica__r.Name} &amp; IF({!$Record.Utente_Clinica__r.Alerta_Clinico__c}, " - ALERTA CLÍNICO", "")</expression>
+    </formulas>
+    <formulas>
+        <name>fxHoje</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate}</expression>
+    </formulas>
+    <formulas>
+        <name>fxAmanha</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} + 1</expression>
+    </formulas>
+    <interviewLabel>CMS 01 - Marcação: tarefas de passagem entre auxiliar, enfermeiro e médico {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CMS 01 - Marcação: tarefas de passagem entre auxiliar, enfermeiro e médico</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>T_Triagem</name>
+        <label>Tarefa: triagem (enfermagem)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>[Enfermagem] Fazer triagem - {!$Record.Utente_Clinica__r.Name}</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Utente_Clinica__r.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>fxHoje</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <elementReference>fxPrioridadeTarefa</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>ttTriagem</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>T_Medico</name>
+        <label>Tarefa: consulta (médico)</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>fxAssuntoMedico</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>fxResponsavel</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>fxHoje</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <elementReference>fxPrioridadeTarefa</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>ttMedico</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>T_Falta</name>
+        <label>Tarefa: contactar falta</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>[Secretariado] Utente faltou - contactar e remarcar - {!$Record.Utente_Clinica__r.Name}</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>WhatId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>$Record.Utente_Clinica__r.OwnerId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ActivityDate</field>
+            <value>
+                <elementReference>fxAmanha</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Priority</field>
+            <value>
+                <stringValue>Normal</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status</field>
+            <value>
+                <stringValue>Not Started</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <elementReference>ttFalta</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>D_Novo_Estado</targetReference>
+        </connector>
+        <object>Marcacao__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>ttTriagem</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Utente: {!$Record.Utente_Clinica__r.Name}
+Marcação: {!$Record.Name} - {!$Record.Especialidade_Nome__c} ({!$Record.Data_Hora_Texto__c})
+Motivo: {!$Record.Motivo__c}
+Condições conhecidas: {!$Record.Condicoes_Utente__c}
+Abra a marcação e use o botão 'Triagem Rápida'.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>ttMedico</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Triagem concluída.
+Alerta: {!$Record.Motivo_Alerta_Utente__c}
+Condições: {!$Record.Condicoes_Utente__c}
+Últimos valores: {!$Record.Ultimos_Valores__c}
+Prioridade: {!$Record.Prioridade__c}
+Abra a marcação e clique em 'Iniciar Consulta'.</text>
+    </textTemplates>
+    <textTemplates>
+        <name>ttFalta</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>O utente {!$Record.Utente_Clinica__r.Name} faltou à marcação {!$Record.Name} ({!$Record.Especialidade_Nome__c}, {!$Record.Data_Hora_Texto__c}). Contactar ({!$Record.Utente_Clinica__r.Telemovel__c}) para perceber o motivo e remarcar.</text>
+    </textTemplates>
+</Flow>

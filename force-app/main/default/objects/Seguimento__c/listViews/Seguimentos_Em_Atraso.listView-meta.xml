@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Seguimentos_Em_Atraso</fullName>
+    <columns>NAME</columns>
+    <columns>Utente_Clinica__c</columns>
+    <columns>Tipo__c</columns>
+    <columns>Data_Prevista__c</columns>
+    <columns>Estado__c</columns>
+    <columns>Canal__c</columns>
+    <columns>Em_Atraso__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Em_Atraso__c</field>
+        <operation>equals</operation>
+        <value>1</value>
+    </filters>
+    <label>Seguimentos em atraso</label>
+</ListView>

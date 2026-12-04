@@ -1,0 +1,32 @@
+[
+  {
+    "sobject": "Utente_Clinica__c",
+    "files": [
+      "Utente_Clinica__c.json"
+    ]
+  },
+  {
+    "sobject": "Marcacao__c",
+    "files": [
+      "Marcacao__c.json"
+    ]
+  },
+  {
+    "sobject": "Triagem__c",
+    "files": [
+      "Triagem__c.json"
+    ]
+  },
+  {
+    "sobject": "Consulta__c",
+    "files": [
+      "Consulta__c.json"
+    ]
+  },
+  {
+    "sobject": "Seguimento__c",
+    "files": [
+      "Seguimento__c.json"
+    ]
+  }
+]

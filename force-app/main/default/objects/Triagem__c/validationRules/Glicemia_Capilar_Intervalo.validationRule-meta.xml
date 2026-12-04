@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Glicemia_Capilar_Intervalo</fullName>
+    <active>true</active>
+    <description>A glicemia capilar (mg/dL) entre 20 e 600.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Glicemia_Capilar__c)), OR(Glicemia_Capilar__c &lt; 20, Glicemia_Capilar__c &gt; 600))</errorConditionFormula>
+    <errorDisplayField>Glicemia_Capilar__c</errorDisplayField>
+    <errorMessage>A glicemia capilar (mg/dL) deve estar entre 20 e 600. Confirme o valor medido.</errorMessage>
+</ValidationRule>

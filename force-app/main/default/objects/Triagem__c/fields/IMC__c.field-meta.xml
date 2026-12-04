@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IMC__c</fullName>
+    <formula>IF(OR(ISBLANK(Peso__c), ISBLANK(Altura__c), Altura__c = 0), NULL, Peso__c / ((Altura__c / 100) * (Altura__c / 100)))</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText>Índice de Massa Corporal = peso / altura² (m).</inlineHelpText>
+    <label>IMC</label>
+    <precision>4</precision>
+    <scale>1</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+</CustomField>

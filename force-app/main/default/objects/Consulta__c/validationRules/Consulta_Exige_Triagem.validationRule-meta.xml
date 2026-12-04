@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Consulta_Exige_Triagem</fullName>
+    <active>true</active>
+    <description>Consultas médicas só depois da triagem (exceto Consulta de Enfermagem).</description>
+    <errorConditionFormula>AND(ISNEW(), ISBLANK(Triagem__c), NOT(ISPICKVAL(Marcacao__r.Especialidade__c, "Enfermagem")))</errorConditionFormula>
+    <errorMessage>Ainda não há triagem para esta marcação. O enfermeiro/auxiliar deve registar a triagem antes da consulta.</errorMessage>
+</ValidationRule>

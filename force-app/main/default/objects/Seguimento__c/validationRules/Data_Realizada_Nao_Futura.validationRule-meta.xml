@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Realizada_Nao_Futura</fullName>
+    <active>true</active>
+    <description>Data realizada não pode ser futura.</description>
+    <errorConditionFormula>Data_Realizada__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Data_Realizada__c</errorDisplayField>
+    <errorMessage>A data realizada não pode ser no futuro.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data__c</fullName>
+    <formula>DATEVALUE(Data_Hora__c)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Data</label>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

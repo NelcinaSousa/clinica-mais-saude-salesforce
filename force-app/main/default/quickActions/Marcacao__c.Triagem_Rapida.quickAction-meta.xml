@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Enfermeiro/auxiliar: abre o fluxo de ecrã CMS 10 para registar a triagem.</description>
+    <flowDefinition>CMS_10_Triagem_Rapida</flowDefinition>
+    <label>Triagem Rápida</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

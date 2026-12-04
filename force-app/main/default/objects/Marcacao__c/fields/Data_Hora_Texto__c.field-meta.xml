@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Hora_Texto__c</fullName>
+    <formula>TEXT(DAY(DATEVALUE(Data_Hora__c + IF(AND(MONTH(DATEVALUE(Data_Hora__c)) &gt;= 4, MONTH(DATEVALUE(Data_Hora__c)) &lt;= 10), 1/24, 0)))) &amp; "/" &amp; LPAD(TEXT(MONTH(DATEVALUE(Data_Hora__c))), 2, "0") &amp; "/" &amp; TEXT(YEAR(DATEVALUE(Data_Hora__c))) &amp; " às " &amp; MID(TEXT(Data_Hora__c + IF(AND(MONTH(DATEVALUE(Data_Hora__c)) &gt;= 4, MONTH(DATEVALUE(Data_Hora__c)) &lt;= 10), 1/24, 0)), 12, 5)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <inlineHelpText>Data/hora em texto (hora de Portugal continental, horário de verão aproximado de abril a outubro). Usada nas mensagens WhatsApp.</inlineHelpText>
+    <label>Data e Hora (texto)</label>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

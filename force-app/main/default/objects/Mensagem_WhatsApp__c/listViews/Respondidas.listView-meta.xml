@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Respondidas</fullName>
+    <columns>NAME</columns>
+    <columns>Utente_Clinica__c</columns>
+    <columns>Tipo__c</columns>
+    <columns>Estado__c</columns>
+    <columns>Data_Envio__c</columns>
+    <columns>Resposta__c</columns>
+    <columns>Acao_Automatica__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Estado__c</field>
+        <operation>equals</operation>
+        <value>Respondida</value>
+    </filters>
+    <label>Respondidas pelo utente</label>
+</ListView>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Glicemia_Critica__c</fullName>
+    <formula>AND(Glicemia_Capilar__c &gt; 0, OR(Glicemia_Capilar__c &lt; 54, Glicemia_Capilar__c &gt;= 300))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>&lt; 54 ou ≥ 300 mg/dL: avisar o médico de imediato.</inlineHelpText>
+    <label>Glicemia Crítica</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

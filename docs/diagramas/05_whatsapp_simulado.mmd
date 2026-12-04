@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant S as Salesforce (fluxos)
+    participant W as Mensagem WhatsApp (registo)
+    participant U as Utente (simulado)
+    S->>W: CMS 02, 08 ou 05 cria mensagem Pendente
+    W->>W: CMS 00d: Enviada (SIMULAÇÃO, nada sai da org)
+    U-->>W: Resposta escrita à mão (CONFIRMO ou CANCELAR)
+    W->>W: CMS 00d: Respondida + Ação automática
+    W->>S: CMS 07 atualiza a Marcação (Confirmada ou Cancelada)
+    Note over S,U: Numa clínica real o Digital Engagement (WhatsApp Business API) envia e recebe
