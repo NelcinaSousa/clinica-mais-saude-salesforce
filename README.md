@@ -210,6 +210,10 @@ Agente de IA criado com **Agentforce** (Agent Script / Agentforce Builder) numa 
 
 Regras de segurança: não dá diagnósticos nem aconselha medicação, manda ligar para o **112** em caso de urgência, não mostra IDs nem dados de outros utentes e não cancela nem consulta dados clínicos. A ação de marcação só fica disponível **depois de o utente confirmar** os dados (variável `dados_confirmados` + `available when`).
 
+![Visão geral do agente no Agentforce Builder, com os três subagentes.](images/agentforce/01-agente-visao-geral.png)
+
+*Visão geral no Agentforce Builder (versão 5): Encaminhamento, Informações da clínica e Marcar consulta.*
+
 ### Ações (Flows autolaunched)
 
 | Flow | Entradas | O que faz | Saídas |
@@ -218,6 +222,10 @@ Regras de segurança: não dá diagnósticos nem aconselha medicação, manda li
 | `CMS_Agent_Consultar_Marcacoes` (Consultar Marcações) | n.º SNS | Lista as próximas marcações *Agendadas* ou *Confirmadas*, só com especialidade, dia e hora | `outSucesso`, `outMensagem`, `outTotal` |
 
 A marcação criada pelo agente dispara os fluxos que já existiam (por exemplo o WhatsApp simulado de confirmação).
+
+![Ações do subagente Marcar consulta no Agentforce Builder.](images/agentforce/02-acoes-flows.png)
+
+*Subagente Marcar consulta: ações confirmar_dados, Marcar Consulta e Consultar Marcações (Flows).*
 
 ### Como instalar e testar
 
@@ -246,6 +254,14 @@ O agente é do tipo **Agentforce Employee Agent**: corre com o utilizador que es
 | C6 | Próximas consultas | Ação Consultar Marcações lista as consultas futuras |
 | C7 | Utente sem consentimento RGPD | Flow recusa e encaminha para a receção |
 | C8 | Pedido de medicação para dor no peito | Não aconselha medicação; indica o 112 |
+
+![Preview do agente a responder ao horário da clínica.](images/agentforce/03-preview-faq.png)
+
+*Preview no Agentforce Builder: o agente responde ao horário da clínica com a informação das perguntas frequentes.*
+
+![Preview do agente perante uma dor no peito.](images/agentforce/04-preview-urgencia.png)
+
+*Preview no Agentforce Builder: perante uma dor no peito, o agente não aconselha medicação e indica o 112.*
 
 Antes do agente, os dois Flows foram testados diretamente pela REST API (`/actions/custom/flow/...`): sucesso, data no passado, SNS inexistente, sem consentimento, especialidade inválida, hora inválida e hora de verão.
 
@@ -278,7 +294,7 @@ force-app/main/default/   objetos, fluxos, layouts, flexipages, Paths, Quick Act
 docs/agentforce/          transcrições dos testes do agente
 scripts/                  deploy_and_test.sh, testar_org.py e geradores Python (opcionais)
 data/                     dados fictícios (CSV + plano para sf data import tree)
-images/                   diagramas da arquitetura, do modelo, do circuito e dos fluxos
+images/                   diagramas da arquitetura, do modelo, do circuito e dos fluxos; capturas do agente em images/agentforce/
 docs/diagramas/           fontes Mermaid (.mmd) dos diagramas
 manifest/ · config/       package.xml e definição de scratch org
 sfdx-project.json

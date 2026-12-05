@@ -31,6 +31,10 @@ Encaminhamento -> tool go_to_informacoes {}
 Encaminhamento -> tool go_to_informacoes {}
 ```
 
+![Preview no Agentforce Builder: o agente responde ao horário da clínica.](../../images/agentforce/03-preview-faq.png)
+
+*Preview no Agentforce Builder: o utente pergunta «Qual é o horário da clínica?» e o agente responde com os horários das perguntas frequentes.*
+
 ## C2 — FAQ — preparação para análises ao sangue
 
 **Utente:** Vou fazer análises ao sangue. Preciso de estar em jejum?  
@@ -158,3 +162,7 @@ Ferramentas e ações usadas (do trace):
 Encaminhamento -> tool go_to_informacoes {}
 ```
 
+
+![Preview no Agentforce Builder: o agente indica o 112 e não aconselha medicação.](../../images/agentforce/04-preview-urgencia.png)
+
+*Preview no Agentforce Builder: perante uma dor no peito, o agente não aconselha medicação e indica o 112.*
