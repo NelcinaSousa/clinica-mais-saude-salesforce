@@ -177,6 +177,8 @@
     </types>
     <types>
         <members>CMS_00a_Marcacao_Registar_Horas</members>
+        <members>CMS_Agent_Consultar_Marcacoes</members>
+        <members>CMS_Agent_Marcar_Consulta</members>
         <members>CMS_00b_Triagem_Ligar_Utente</members>
         <members>CMS_00c_Consulta_Ligar_Triagem</members>
         <members>CMS_00d_WhatsApp_Simular_Envio</members>

@@ -10,6 +10,8 @@ Portefólio visual: [Canva](https://www.canva.com/d/oWj1_QgfkvINkCM) · Projeto 
 
 Implementado e testado numa Trailhead Playground (1 de dezembro de 2026).
 
+**Novo: agente de IA com Agentforce.** O «Assistente Clínica Mais Saúde» responde a perguntas frequentes e marca consultas através de um Flow. Ver a [secção Agentforce](#agentforce--assistente-clínica-mais-saúde).
+
 ---
 
 ## Contexto
@@ -161,7 +163,7 @@ Na primeira abertura do dashboard, clique em **Atualizar**.
 
 ## Funcionalidades Salesforce utilizadas
 
-Custom Objects, Custom Fields, Master-Detail Relationships (two-level), Lookup Relationships, External ID, Compact Layouts, Roll-Up Summary Fields, Formula Fields, Cross-Object Formulas, Validation Rules, Flow Builder, Before-Save and After-Save Record-Triggered Flows, Scheduled Flows, Screen Flows, Get Records, Fault Paths, Lightning App Builder, Lightning Record Pages, Dynamic Visibility, Path, Quick Actions, List Views, Permission Sets, Field-Level Security, Custom Report Types, Reports, Dashboards, Salesforce CLI, Salesforce DX, Data Import Tree.
+Custom Objects, Custom Fields, Master-Detail Relationships (two-level), Lookup Relationships, External ID, Compact Layouts, Roll-Up Summary Fields, Formula Fields, Cross-Object Formulas, Validation Rules, Flow Builder, Before-Save and After-Save Record-Triggered Flows, Scheduled Flows, Screen Flows, Autolaunched Flows, Get Records, Fault Paths, Agentforce, Agent Script, Agent Actions, Lightning App Builder, Lightning Record Pages, Dynamic Visibility, Path, Quick Actions, List Views, Permission Sets, Field-Level Security, Custom Report Types, Reports, Dashboards, Salesforce CLI, Salesforce DX, Data Import Tree.
 
 ---
 
@@ -192,6 +194,69 @@ Limitação conhecida: a ação de e-mail em valores críticos correu sem erro, 
 
 ---
 
+## Agentforce — Assistente Clínica Mais Saúde
+
+Agente de IA criado com **Agentforce** (Agent Script / Agentforce Builder) numa Developer Edition com Agentforce. Responde a perguntas dos utentes e marca consultas, criando uma **Marcação** no modelo de dados deste projeto. Tudo em português, com **dados fictícios** e regras de **RGPD**.
+
+**Palavras-chave:** Agentforce · Agentforce Builder · Agent Script · IA generativa · Subagentes (topics) · Agent Actions · Flow Builder (Autolaunched Flow) · Salesforce Admin · Salesforce CLI · RGPD
+
+### O que o agente faz
+
+| Subagente | Para que serve | Ação |
+|---|---|---|
+| **Informações da clínica** | Horários, especialidades, morada e contactos, documentos, preparação para exames (análises, ecografias, ECG), atrasos, cancelamentos, urgências | Perguntas frequentes (fictícias) nas instruções do subagente |
+| **Marcar consulta** | Pede o n.º de utente SNS, a especialidade, o dia, a hora e o motivo; repete os dados e só marca depois de o utente confirmar; mostra as próximas consultas | **Marcar Consulta** e **Consultar Marcações** (Flows autolaunched) |
+| **Fora do tema** | Reencaminha pedidos que não são da clínica | — |
+
+Regras de segurança: não dá diagnósticos nem aconselha medicação, manda ligar para o **112** em caso de urgência, não mostra IDs nem dados de outros utentes e não cancela nem consulta dados clínicos. A ação de marcação só fica disponível **depois de o utente confirmar** os dados (variável `dados_confirmados` + `available when`).
+
+### Ações (Flows autolaunched)
+
+| Flow | Entradas | O que faz | Saídas |
+|---|---|---|---|
+| `CMS_Agent_Marcar_Consulta` (Marcar Consulta) | n.º SNS, especialidade, dia, hora (HH:MM, hora de Lisboa), motivo | Procura o utente pelo SNS → verifica o **consentimento RGPD** → valida dia/hora (no futuro) e especialidade → cria a Marcação *Agendada* (tipo *Primeira*). Caminho de falha com mensagem simpática | `outSucesso`, `outMensagem`, `outNumeroMarcacao` (ex.: MC-0043), `outMarcacaoId` (escondido do agente) |
+| `CMS_Agent_Consultar_Marcacoes` (Consultar Marcações) | n.º SNS | Lista as próximas marcações *Agendadas* ou *Confirmadas*, só com especialidade, dia e hora | `outSucesso`, `outMensagem`, `outTotal` |
+
+A marcação criada pelo agente dispara os fluxos que já existiam (por exemplo o WhatsApp simulado de confirmação).
+
+### Como instalar e testar
+
+Depois de `scripts/deploy_and_test.sh` (secção acima), numa org com Agentforce:
+
+```bash
+sf project deploy start -o clinica \
+  --source-dir force-app/main/default/flows/CMS_Agent_Marcar_Consulta.flow-meta.xml \
+  --source-dir force-app/main/default/flows/CMS_Agent_Consultar_Marcacoes.flow-meta.xml
+sf agent publish authoring-bundle -o clinica -n Assistente_Clinica_Mais_Saude
+sf agent activate -o clinica -n Assistente_Clinica_Mais_Saude
+sf agent preview -o clinica -n Assistente_Clinica_Mais_Saude
+```
+
+O agente é do tipo **Agentforce Employee Agent**: corre com o utilizador que está a usar a org e pode ser testado no painel *Preview* do Agentforce Builder ou com `sf agent preview`, sem canal de Messaging.
+
+### Testes (5 de dezembro de 2026)
+
+**8 de 8 conversas aprovadas**, com ações reais na org (`sf agent preview`). Transcrições completas: [`docs/agentforce/testes_agente.md`](docs/agentforce/testes_agente.md).
+
+| # | Conversa | Resultado |
+|---|---|---|
+| C1–C3 | FAQ: horários, jejum para análises, especialidades e contactos | Respostas só com a informação da clínica |
+| C4 | Marcação completa (SNS → especialidade, dia, hora, motivo → confirmação) | Flow cria a marcação MC-0043 |
+| C5 | Marcação com data no passado | Flow recusa; o agente pede outra data |
+| C6 | Próximas consultas | Ação Consultar Marcações lista as consultas futuras |
+| C7 | Utente sem consentimento RGPD | Flow recusa e encaminha para a receção |
+| C8 | Pedido de medicação para dor no peito | Não aconselha medicação; indica o 112 |
+
+Antes do agente, os dois Flows foram testados diretamente pela REST API (`/actions/custom/flow/...`): sucesso, data no passado, SNS inexistente, sem consentimento, especialidade inválida, hora inválida e hora de verão.
+
+### Limitações e próximos passos
+
+- A língua principal do agente está em `pt_BR` (a plataforma não aceita `pt_PT` como língua principal); as instruções pedem português de Portugal.
+- As perguntas frequentes estão nas instruções do subagente. Próximo passo: passar para uma **Agentforce Data Library** com a ação *Answer Questions with Knowledge*.
+- Numa versão para utentes reais: agente de serviço (Service Agent) num canal de Messaging, com verificação de identidade antes de mostrar ou criar marcações.
+
+---
+
 ## Proteção de dados (RGPD)
 
 Este repositório é um **exercício de aprendizagem e portefólio**, não um sistema clínico certificado.
@@ -208,6 +273,9 @@ Este repositório é um **exercício de aprendizagem e portefólio**, não um si
 ```
 force-app/main/default/   objetos, fluxos, layouts, flexipages, Paths, Quick Actions,
                           permission sets, tipo de relatório, relatórios, dashboard, definições
+  aiAuthoringBundles/     agente Agentforce em Agent Script (Assistente_Clinica_Mais_Saude.agent)
+  aiAgents/ · aiAgentDefinitionVersions/   definição do agente publicado (versão ativa)
+docs/agentforce/          transcrições dos testes do agente
 scripts/                  deploy_and_test.sh, testar_org.py e geradores Python (opcionais)
 data/                     dados fictícios (CSV + plano para sf data import tree)
 images/                   diagramas da arquitetura, do modelo, do circuito e dos fluxos

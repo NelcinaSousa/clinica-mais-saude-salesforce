@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Msg_Data_Invalida</name>
+        <label>Msg Data Inválida</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Não consegui perceber o dia e a hora. Pode indicar o dia (dia, mês e ano) e a hora (por exemplo 10:30)?</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Msg_Data_Passado</name>
+        <label>Msg Data no Passado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>A data e a hora têm de estar no futuro. Pode indicar outro dia e hora?</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Msg_Erro</name>
+        <label>Msg Erro</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Não foi possível marcar a consulta. Por favor tente de novo ou contacte a receção.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Msg_Especialidade_Invalida</name>
+        <label>Msg Especialidade Inválida</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Não reconheci a especialidade. As disponíveis são Medicina Geral e Familiar, Medicina Interna, Cardiologia, Endocrinologia, Pediatria e Consulta de Enfermagem.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Msg_Nao_Encontrado</name>
+        <label>Msg Não Encontrado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Não encontrei nenhum utente com esse número SNS. Pode confirmar o número (9 dígitos)?</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Msg_Sem_Consentimento</name>
+        <label>Msg Sem Consentimento</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Para marcar consultas precisamos do seu consentimento RGPD. Por favor contacte a receção.</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Msg_Sucesso</name>
+        <label>Msg Sucesso</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>outSucesso</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMarcacaoId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_Marcacao.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outNumeroMarcacao</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Obter_Marcacao.Name</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>outMensagem</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ttSucesso</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Utente_Encontrado</name>
+        <label>Utente encontrado?</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Msg_Nao_Encontrado</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Não encontrado</defaultConnectorLabel>
+        <rules>
+            <name>Encontrado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Procurar_Utente.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Validacoes</targetReference>
+            </connector>
+            <label>Encontrado</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Validacoes</name>
+        <label>Validações</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Criar_Marcacao</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Tudo bem</defaultConnectorLabel>
+        <rules>
+            <name>Sem_Consentimento</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Procurar_Utente.Consentimento_RGPD__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Msg_Sem_Consentimento</targetReference>
+            </connector>
+            <label>Sem consentimento</label>
+        </rules>
+        <rules>
+            <name>Data_Invalida</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fDataHoraValida</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Msg_Data_Invalida</targetReference>
+            </connector>
+            <label>Data inválida</label>
+        </rules>
+        <rules>
+            <name>Data_No_Passado</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fDataHora</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Flow.CurrentDateTime</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Msg_Data_Passado</targetReference>
+            </connector>
+            <label>Data no passado</label>
+        </rules>
+        <rules>
+            <name>Especialidade_Invalida</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>fEspecialidadeAPI</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Msg_Especialidade_Invalida</targetReference>
+            </connector>
+            <label>Especialidade inválida</label>
+        </rules>
+    </decisions>
+    <description>Ação do agente Agentforce «Assistente Clínica Mais Saúde»: procura o utente pelo número SNS, verifica o consentimento RGPD, valida o dia e a hora (no futuro, hora de Lisboa) e a especialidade, e cria uma Marcação no estado Agendada. Devolve sucesso, mensagem em português e o n.º da marcação. Dados fictícios.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Data e hora pedidas, convertidas da hora de Lisboa para GMT (verão de abril a outubro = UTC+1, mesma regra do campo Data_Hora_Texto__c).</description>
+        <name>fDataHora</name>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE(TEXT({!varData}) &amp; &quot; &quot; &amp; {!fHoraNormalizada} &amp; &quot;:00&quot;) - IF(AND(MONTH({!varData}) &gt;= 4, MONTH({!varData}) &lt;= 10), 1/24, 0)</expression>
+    </formulas>
+    <formulas>
+        <description>Verdadeiro se a data e a hora foram indicadas num formato válido (HH:MM).</description>
+        <name>fDataHoraValida</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(NOT(ISBLANK({!varData})), REGEX({!fHoraNormalizada}, &quot;([01][0-9]|2[0-3]):[0-5][0-9]&quot;))</expression>
+    </formulas>
+    <formulas>
+        <description>Traduz a especialidade escrita pelo utente para o valor técnico da picklist Especialidade__c.</description>
+        <name>fEspecialidadeAPI</name>
+        <dataType>String</dataType>
+        <expression>CASE(LOWER(TRIM({!varEspecialidade})),
+&quot;medicina geral&quot;, &quot;Medicina_Geral&quot;,
+&quot;medicina geral e familiar&quot;, &quot;Medicina_Geral&quot;,
+&quot;medicina familiar&quot;, &quot;Medicina_Geral&quot;,
+&quot;clínica geral&quot;, &quot;Medicina_Geral&quot;,
+&quot;medicina_geral&quot;, &quot;Medicina_Geral&quot;,
+&quot;medicina interna&quot;, &quot;Medicina_Interna&quot;,
+&quot;medicina_interna&quot;, &quot;Medicina_Interna&quot;,
+&quot;cardiologia&quot;, &quot;Cardiologia&quot;,
+&quot;endocrinologia&quot;, &quot;Endocrinologia&quot;,
+&quot;endocrinologia / diabetes&quot;, &quot;Endocrinologia&quot;,
+&quot;diabetes&quot;, &quot;Endocrinologia&quot;,
+&quot;pediatria&quot;, &quot;Pediatria&quot;,
+&quot;enfermagem&quot;, &quot;Enfermagem&quot;,
+&quot;consulta de enfermagem&quot;, &quot;Enfermagem&quot;,
+&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Nome da especialidade para mostrar ao utente.</description>
+        <name>fEspecialidadeLabel</name>
+        <dataType>String</dataType>
+        <expression>CASE({!fEspecialidadeAPI},
+&quot;Medicina_Geral&quot;, &quot;Medicina Geral e Familiar&quot;,
+&quot;Medicina_Interna&quot;, &quot;Medicina Interna&quot;,
+&quot;Cardiologia&quot;, &quot;Cardiologia&quot;,
+&quot;Endocrinologia&quot;, &quot;Endocrinologia / Diabetes&quot;,
+&quot;Pediatria&quot;, &quot;Pediatria&quot;,
+&quot;Enfermagem&quot;, &quot;Consulta de Enfermagem&quot;,
+&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Hora no formato HH:MM (aceita 9:30, 09:30, 9h30 ou 9h).</description>
+        <name>fHoraNormalizada</name>
+        <dataType>String</dataType>
+        <expression>LPAD(SUBSTITUTE(SUBSTITUTE(IF(RIGHT(LOWER(TRIM({!varHora})), 1) = &quot;h&quot;, LOWER(TRIM({!varHora})) &amp; &quot;00&quot;, LOWER(TRIM({!varHora}))), &quot;h&quot;, &quot;:&quot;), &quot;.&quot;, &quot;:&quot;), 5, &quot;0&quot;)</expression>
+    </formulas>
+    <formulas>
+        <description>Motivo da marcação; se vier vazio usa um texto por defeito.</description>
+        <name>fMotivo</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!varMotivo}), &quot;Marcação feita pelo assistente virtual&quot;, LEFT({!varMotivo}, 255))</expression>
+    </formulas>
+    <formulas>
+        <description>Número SNS sem espaços.</description>
+        <name>fSNS</name>
+        <dataType>String</dataType>
+        <expression>SUBSTITUTE(TRIM({!varNumeroSNS}), &quot; &quot;, &quot;&quot;)</expression>
+    </formulas>
+    <interviewLabel>CMS Agent Marcar Consulta {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Marcar Consulta</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Criar_Marcacao</name>
+        <label>Criar Marcação</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Obter_Marcacao</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Msg_Erro</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Data_Hora__c</field>
+            <value>
+                <elementReference>fDataHora</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Especialidade__c</field>
+            <value>
+                <elementReference>fEspecialidadeAPI</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Estado__c</field>
+            <value>
+                <stringValue>Agendada</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Motivo__c</field>
+            <value>
+                <elementReference>fMotivo</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tipo__c</field>
+            <value>
+                <stringValue>Primeira</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Utente_Clinica__c</field>
+            <value>
+                <elementReference>Procurar_Utente.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Marcacao__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Obter_Marcacao</name>
+        <label>Obter Marcação</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Msg_Sucesso</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Msg_Erro</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Criar_Marcacao</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Marcacao__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Data_Hora_Texto__c</queriedFields>
+        <queriedFields>Especialidade__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Procurar_Utente</name>
+        <label>Procurar Utente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Utente_Encontrado</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Msg_Erro</targetReference>
+        </faultConnector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Numero_SNS__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>fSNS</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Utente_Clinica__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Name</queriedFields>
+        <queriedFields>Consentimento_RGPD__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Procurar_Utente</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>ttSucesso</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Consulta marcada com sucesso: {!Obter_Marcacao.Name}, {!fEspecialidadeLabel} no dia {!Obter_Marcacao.Data_Hora_Texto__c}. Receberá uma mensagem de confirmação.</text>
+    </textTemplates>
+    <variables>
+        <description>Id interno da marcação criada (não mostrar ao utente).</description>
+        <name>outMarcacaoId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Mensagem em português de Portugal a mostrar ao utente com o resultado da marcação.</description>
+        <name>outMensagem</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Número da marcação criada (ex.: MC-0040).</description>
+        <name>outNumeroMarcacao</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <description>Verdadeiro se a consulta foi marcada.</description>
+        <name>outSucesso</name>
+        <dataType>Boolean</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+        <value>
+            <booleanValue>false</booleanValue>
+        </value>
+    </variables>
+    <variables>
+        <description>Dia pretendido para a consulta (tem de ser no futuro).</description>
+        <name>varData</name>
+        <dataType>Date</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Especialidade pretendida: Medicina Geral e Familiar, Medicina Interna, Cardiologia, Endocrinologia, Pediatria ou Enfermagem.</description>
+        <name>varEspecialidade</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Hora pretendida, no formato HH:MM (hora de Lisboa), por exemplo 10:30.</description>
+        <name>varHora</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Motivo da consulta, em poucas palavras.</description>
+        <name>varMotivo</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <description>Número de utente SNS de 9 dígitos do utente que quer marcar a consulta.</description>
+        <name>varNumeroSNS</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

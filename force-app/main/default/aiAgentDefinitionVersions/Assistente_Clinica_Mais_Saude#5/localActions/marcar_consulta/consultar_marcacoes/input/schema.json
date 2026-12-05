@@ -1,0 +1,14 @@
+{
+  "required" : [ "varNumeroSNS" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varNumeroSNS" : {
+      "title" : "Número de utente SNS",
+      "description" : "Número de utente SNS de 9 dígitos.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

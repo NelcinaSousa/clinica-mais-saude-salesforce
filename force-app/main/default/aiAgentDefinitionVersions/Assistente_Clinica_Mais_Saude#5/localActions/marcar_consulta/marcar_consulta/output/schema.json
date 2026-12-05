@@ -1,0 +1,38 @@
+{
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "outMarcacaoId" : {
+      "title" : "Id da marcação",
+      "description" : "Id interno da marcação; não mostrar ao utente.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : false
+    },
+    "outMensagem" : {
+      "title" : "Mensagem",
+      "description" : "Mensagem em português de Portugal a mostrar ao utente.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "outNumeroMarcacao" : {
+      "title" : "N.º da marcação",
+      "description" : "Número da marcação criada, por exemplo MC-0040.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    },
+    "outSucesso" : {
+      "title" : "Sucesso",
+      "description" : "Verdadeiro se a consulta foi marcada.",
+      "lightning:type" : "lightning__booleanType",
+      "lightning:isPII" : false,
+      "copilotAction:isDisplayable" : false,
+      "copilotAction:isUsedByPlanner" : true
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

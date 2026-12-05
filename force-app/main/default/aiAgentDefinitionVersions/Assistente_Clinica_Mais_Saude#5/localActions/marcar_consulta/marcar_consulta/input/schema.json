@@ -1,0 +1,42 @@
+{
+  "required" : [ "varNumeroSNS", "varEspecialidade", "varData", "varHora" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "varData" : {
+      "title" : "Dia",
+      "description" : "Dia pretendido para a consulta, no formato AAAA-MM-DD.",
+      "lightning:type" : "lightning__dateType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varEspecialidade" : {
+      "title" : "Especialidade",
+      "description" : "Especialidade pretendida: Medicina Geral e Familiar, Medicina Interna, Cardiologia, Endocrinologia, Pediatria ou Enfermagem.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varHora" : {
+      "title" : "Hora",
+      "description" : "Hora pretendida no formato HH:MM, hora de Lisboa (por exemplo 10:30).",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varMotivo" : {
+      "title" : "Motivo",
+      "description" : "Motivo da consulta, em poucas palavras.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "varNumeroSNS" : {
+      "title" : "Número de utente SNS",
+      "description" : "Número de utente SNS de 9 dígitos do utente que quer marcar a consulta.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

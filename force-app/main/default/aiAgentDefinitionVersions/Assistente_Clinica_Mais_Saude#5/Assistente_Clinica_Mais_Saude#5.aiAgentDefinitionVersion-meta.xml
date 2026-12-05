@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AiAgentDefinitionVersion xmlns="http://soap.sforce.com/2006/04/metadata">
+    <articleAnswersGPTEnabled>false</articleAnswersGPTEnabled>
+    <billingMode>ActionBased</billingMode>
+    <citationsEnabled>false</citationsEnabled>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The agent instructions</description>
+        <developerName>AgentScriptInternal_agent_instructions</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Agent Instructions</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>The next topic to be visited</description>
+        <developerName>AgentScriptInternal_next_topic</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Next Topic</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Boolean</dataType>
+        <description>Verdadeiro só depois de o utente confirmar (sim) os dados da marcação que o agente lhe repetiu.</description>
+        <developerName>dados_confirmados</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Dados Confirmados</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <conversationVariables>
+        <dataType>Text</dataType>
+        <description>Último subagente usado na conversa, para continuar a mesma tarefa.</description>
+        <developerName>ultimo_subagente</developerName>
+        <includeInPrompt>false</includeInPrompt>
+        <label>Ultimo Subagente</label>
+        <visibility>Internal</visibility>
+    </conversationVariables>
+    <copilotPrimaryLanguage>pt_BR</copilotPrimaryLanguage>
+    <genAiPlannerName>Assistente_Clinica_Mais_Saude_v5</genAiPlannerName>
+    <isScriptCompatibleAgent>true</isScriptCompatibleAgent>
+    <knowledgeActionEnabled>false</knowledgeActionEnabled>
+    <knowledgeFallbackEnabled>false</knowledgeFallbackEnabled>
+    <planner>
+        <fullName>Assistente_Clinica_Mais_Saude_v5</fullName>
+        <agentGraphRef>20Zg7000008zPkr</agentGraphRef>
+        <description>Assistente virtual da Clínica Mais Saúde (fictícia): responde a perguntas frequentes e marca consultas através de um Flow. Projeto de portefólio com dados fictícios.</description>
+        <localTopicLinks>
+            <genAiPluginName>agent_router</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>fora_do_tema</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>informacoes_clinica</genAiPluginName>
+        </localTopicLinks>
+        <localTopicLinks>
+            <genAiPluginName>marcar_consulta</genAiPluginName>
+        </localTopicLinks>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Dá as boas-vindas e escolhe o subagente certo de acordo com o pedido do utente.</description>
+            <genAiPluginInstructions>
+                <description>És o Assistente Clínica Mais Saúde, o assistente virtual da Clínica Mais Saúde (clínica fictícia, só para demonstração).
+Respondes sempre em português de Portugal, de forma simples, simpática e curta.
+Ajudas com duas coisas: informações sobre a clínica e marcação de consultas.
+Nunca dás diagnósticos nem aconselhas medicação. Se a pessoa descrever sintomas graves ou uma urgência, diz para ligar para o 112.
+Nunca mostras IDs de registos nem dados de outros utentes. Todos os dados são fictícios.</description>
+                <developerName>instruction0_179g7000002TB5N</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g7000002TB5N</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>agent_router</localDeveloperName>
+            <masterLabel>Encaminhamento</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Reencaminha a conversa quando o pedido não tem nada a ver com a Clínica Mais Saúde.</description>
+            <genAiPluginInstructions>
+                <description>És o Assistente Clínica Mais Saúde, o assistente virtual da Clínica Mais Saúde (clínica fictícia, só para demonstração).
+Respondes sempre em português de Portugal, de forma simples, simpática e curta.
+Ajudas com duas coisas: informações sobre a clínica e marcação de consultas.
+Nunca dás diagnósticos nem aconselhas medicação. Se a pessoa descrever sintomas graves ou uma urgência, diz para ligar para o 112.
+Nunca mostras IDs de registos nem dados de outros utentes. Todos os dados são fictícios.</description>
+                <developerName>instruction0_179g7000002TB5P</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g7000002TB5P</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>fora_do_tema</localDeveloperName>
+            <masterLabel>Fora do tema</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Responde a perguntas sobre a Clínica Mais Saúde: horários, especialidades, localização, contactos, preparação para exames e perguntas frequentes.</description>
+            <genAiPluginInstructions>
+                <description>És o Assistente Clínica Mais Saúde, o assistente virtual da Clínica Mais Saúde (clínica fictícia, só para demonstração).
+Respondes sempre em português de Portugal, de forma simples, simpática e curta.
+Ajudas com duas coisas: informações sobre a clínica e marcação de consultas.
+Nunca dás diagnósticos nem aconselhas medicação. Se a pessoa descrever sintomas graves ou uma urgência, diz para ligar para o 112.
+Nunca mostras IDs de registos nem dados de outros utentes. Todos os dados são fictícios.</description>
+                <developerName>instruction0_179g7000002TB5O</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g7000002TB5O</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localDeveloperName>informacoes_clinica</localDeveloperName>
+            <masterLabel>Informações da clínica</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <localTopics>
+            <canEscalate>false</canEscalate>
+            <description>Ajuda o utente a marcar uma consulta na Clínica Mais Saúde e a ver as próximas consultas marcadas.</description>
+            <genAiPluginInstructions>
+                <description>És o Assistente Clínica Mais Saúde, o assistente virtual da Clínica Mais Saúde (clínica fictícia, só para demonstração).
+Respondes sempre em português de Portugal, de forma simples, simpática e curta.
+Ajudas com duas coisas: informações sobre a clínica e marcação de consultas.
+Nunca dás diagnósticos nem aconselhas medicação. Se a pessoa descrever sintomas graves ou uma urgência, diz para ligar para o 112.
+Nunca mostras IDs de registos nem dados de outros utentes. Todos os dados são fictícios.</description>
+                <developerName>instruction0_179g7000002TB5Q</developerName>
+                <language>en_US</language>
+                <masterLabel>instruction0_179g7000002TB5Q</masterLabel>
+                <sortOrder>1</sortOrder>
+            </genAiPluginInstructions>
+            <language>en_US</language>
+            <localActionLinks>
+                <functionName>marcar_consulta</functionName>
+            </localActionLinks>
+            <localActionLinks>
+                <functionName>consultar_marcacoes</functionName>
+            </localActionLinks>
+            <localActions>
+                <description>Procura o utente pelo número SNS e devolve as próximas consultas (agendadas ou confirmadas), só com especialidade, dia e hora.</description>
+                <invocationTarget>CMS_Agent_Consultar_Marcacoes</invocationTarget>
+                <invocationTargetType>flow</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+                <localDeveloperName>consultar_marcacoes</localDeveloperName>
+                <masterLabel>Consultar Marcações</masterLabel>
+            </localActions>
+            <localActions>
+                <description>Procura o utente pelo número SNS, verifica o consentimento RGPD, valida o dia, a hora e a especialidade, e cria uma marcação no estado Agendada.</description>
+                <invocationTarget>CMS_Agent_Marcar_Consulta</invocationTarget>
+                <invocationTargetType>flow</invocationTargetType>
+                <isConfirmationRequired>false</isConfirmationRequired>
+                <isIncludeInProgressIndicator>true</isIncludeInProgressIndicator>
+                <localDeveloperName>marcar_consulta</localDeveloperName>
+                <masterLabel>Marcar Consulta</masterLabel>
+                <progressIndicatorMessage>A marcar a consulta...</progressIndicatorMessage>
+            </localActions>
+            <localDeveloperName>marcar_consulta</localDeveloperName>
+            <masterLabel>Marcar consulta</masterLabel>
+            <pluginType>Topic</pluginType>
+        </localTopics>
+        <masterLabel>Assistente Clínica Mais Saúde</masterLabel>
+        <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+    </planner>
+    <smallTalkEnabled>false</smallTalkEnabled>
+    <staticPromptsEnabled>false</staticPromptsEnabled>
+    <status>Inactive</status>
+    <stopRecPrompts>false</stopRecPrompts>
+    <surfacesEnabled>false</surfacesEnabled>
+    <toneType>Casual</toneType>
+    <version>5</version>
+    <welcomeMessage>Olá! Sou o assistente virtual da Clínica Mais Saúde. Posso dar informações sobre a clínica ou marcar uma consulta. Em que posso ajudar?</welcomeMessage>
+</AiAgentDefinitionVersion>
