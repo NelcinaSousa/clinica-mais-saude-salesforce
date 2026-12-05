@@ -4,7 +4,7 @@ App Lightning que cobre o percurso completo do utente numa clínica de ambulató
 
 **Autora:** [Gardênia Sousa](https://www.linkedin.com/in/gardenia-sousa-0002203ba/) · Salesforce Administrator Júnior · Licenciada em Biologia · Estudante de Enfermagem (3.º ano)
 
-Portefólio visual: [Canva](https://www.canva.com/d/hRyY7nFlgp30WnP) · Projeto irmão: [CuidaMais UCC](https://github.com/NelcinaSousa/cuidamais-ucc-salesforce)
+Portefólio visual: [Canva](https://www.canva.com/d/oWj1_QgfkvINkCM) · Projeto irmão: [CuidaMais UCC](https://github.com/NelcinaSousa/cuidamais-ucc-salesforce)
 
 > **Todos os dados deste projeto são fictícios.** Nomes, números SNS (900000101…) e telemóveis foram inventados. O **WhatsApp é simulado**: nenhuma mensagem sai da org. Os dados de saúde são categoria especial no **RGPD** (art. 9.º); ver a [secção sobre proteção de dados](#proteção-de-dados-rgpd).
 
