@@ -2,7 +2,7 @@
 
 App Lightning que cobre o percurso completo do utente numa clínica de ambulatório — marcação, check-in, triagem, consulta médica e pós-atendimento — com **14 fluxos declarativos**, **25 regras de validação**, **3 permission sets**, **9 relatórios** e **1 dashboard**. **56 de 56 verificações de ponta a ponta foram aprovadas.** Sem código Apex.
 
-**Autora:** [Gardênia Sousa](https://www.linkedin.com/in/gardenia-sousa-0002203ba/) · Salesforce Administrator Júnior · Licenciada em Biologia · Estudante de Enfermagem (3.º ano)
+**Autora:** [Gardênia Sousa](https://www.linkedin.com/in/gardenia-sousa) · Salesforce Administrator Júnior · Licenciada em Biologia · Estudante de Enfermagem (3.º ano)
 
 Portefólio visual: [Canva](https://www.canva.com/d/oWj1_QgfkvINkCM) · Projeto irmão: [CuidaMais UCC](https://github.com/NelcinaSousa/cuidamais-ucc-salesforce)
 
